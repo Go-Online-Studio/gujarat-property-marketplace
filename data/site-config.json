@@ -1,0 +1,51 @@
+{
+  "brandName": "Kshetra",
+  "brandTagline": "Property discovery across Gujarat",
+  "marketFocus": "Gujarat, India",
+  "primarySeedCity": "vadodara",
+  "demoDisclosureShort": "Illustrative demo inventory — not live market listings.",
+  "demoDisclosureLong": "This frontend prototype displays illustrative sample listings, indicative figures, and locally recorded enquiry confirmations. No backend service, email, SMS, WhatsApp API, or legal verification process is connected in this phase.",
+  "contact": {
+    "configured": false,
+    "phoneDisplay": "",
+    "phoneHref": "",
+    "whatsappNumber": "",
+    "email": "",
+    "officeAddress": "",
+    "officeHours": ""
+  },
+  "officialLinks": [
+    {
+      "label": "Gujarat RERA (GujRERA)",
+      "url": "https://gujrera.gujarat.gov.in/",
+      "note": "Check project registration disclosures on the official portal."
+    },
+    {
+      "label": "Gujarat Revenue Department",
+      "url": "https://revenuedepartment.gujarat.gov.in/",
+      "note": "Official state revenue information and circulars."
+    },
+    {
+      "label": "AnyRoR Gujarat",
+      "url": "https://anyror.gujarat.gov.in/",
+      "note": "Online land record lookup portal (7/12, 8A, property card)."
+    },
+    {
+      "label": "GIDC Gujarat",
+      "url": "https://gidc.gujarat.gov.in/",
+      "note": "Gujarat Industrial Development Corporation estate information."
+    },
+    {
+      "label": "India Code",
+      "url": "https://www.indiacode.nic.in/",
+      "note": "Repository of central and state statutory acts."
+    }
+  ],
+  "purchaseCostDefaults": {
+    "stampDutyPercent": 4.9,
+    "registrationPercent": 1.0,
+    "legalMiscEstimate": 35000,
+    "disclaimer": "Editable illustrative assumptions only. Confirm current applicable Gujarat stamp duty, registration fee, gender/municipal concessions, and GST rules with the relevant authority or legal advisor."
+  },
+  "bighaConversionNote": "Bigha / Vigha definitions vary across Gujarat districts and revenue surveys (commonly between 17,424 sq.ft. and 27,225 sq.ft. depending on local custom). Always verify official land records in sq.m. or hectare."
+}

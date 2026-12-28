@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #142238;
+  --color-ink-soft: #263445;
+  --color-muted: #667386;
+  --color-cobalt: #246BFD;
+  --color-cobalt-hover: #1857D6;
+  --color-cobalt-soft: #EEF4FF;
+  --color-canvas: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-subtle: #EEF2F7;
+  --color-line: #E1E7EF;
+  --color-line-strong: #CBD5E1;
+  --color-success: #147D55;
+  --color-success-soft: #EAF7F1;
+  --color-warning: #9A6700;
+  --color-warning-soft: #FEF6E4;
+  --color-danger: #C03221;
+  --color-danger-soft: #FDEEEC;
+  --color-industrial: #1F2D3D;
+  --color-industrial-accent: #C26D1F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F7FA;
+    color: #263445;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: #F5F7FA;
+    color: #263445;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    color: #142238;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #246BFD;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal chip/tab strips on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Consistent subtle range slider styling */
+input[type="range"].range-cobalt {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  background: #DCE4EE;
+  cursor: pointer;
+}
+input[type="range"].range-cobalt::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #246BFD;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(20, 34, 56, 0.25);
+  transition: transform 0.15s ease;
+}
+input[type="range"].range-cobalt::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+input[type="range"].range-cobalt::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #246BFD;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(20, 34, 56, 0.25);
+}

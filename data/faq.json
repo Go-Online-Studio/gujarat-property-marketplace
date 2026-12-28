@@ -1,0 +1,80 @@
+[
+  {
+    "category": "Buying Property",
+    "items": [
+      {
+        "q": "Are properties shown on Kshetra currently available for sale?",
+        "a": "No. This frontend prototype displays illustrative demo listings marked as sample data. Actual availability, asking prices, and terms must always be confirmed directly with the owner, developer, or authorised representative once live inventory is connected."
+      },
+      {
+        "q": "What should I check before submitting a buying enquiry?",
+        "a": "Shortlist properties by locality, carpet area, budget, and possession timeline. Use the EMI and Purchase Cost tools to estimate your overall outlay, and prepare questions about parking, maintenance, title documents, and applicable GujRERA registration details."
+      },
+      {
+        "q": "How do you distinguish carpet area from super built-up area?",
+        "a": "Carpet area is the net usable floor area within the walls of a unit. Built-up area adds internal wall thickness and balconies, while super built-up area adds a proportionate share of common spaces. Kshetra stores each area basis separately rather than merging them."
+      }
+    ]
+  },
+  {
+    "category": "Renting & Leasing",
+    "items": [
+      {
+        "q": "What costs are typically separate from monthly rent?",
+        "a": "Security deposit, monthly society maintenance charges, utility bills (electricity, gas, water), and applicable brokerage or stamp/registration fees on the leave-and-licence or lease agreement may be charged separately."
+      },
+      {
+        "q": "Can I filter industrial warehouses and commercial spaces for lease?",
+        "a": "Yes. Use the Commercial or Industrial tabs on the homepage or switch the transaction intent filter on the search results page to Rent or Lease. Industrial filters adapt automatically to show GIDC status, clear height, power, and truck access."
+      }
+    ]
+  },
+  {
+    "category": "Property Measurements",
+    "items": [
+      {
+        "q": "Why does the Area Converter show a warning for Bigha / Vigha?",
+        "a": "In Gujarat, traditional land measurements like Bigha or Vigha vary between districts and survey records. Our converter uses a configurable local assumption and recommends verifying official revenue records in square metres (sq.m.) or hectares."
+      },
+      {
+        "q": "How many square feet are in 1 sq.yd. (Vaar) or 1 Guntha?",
+        "a": "1 square yard (Vaar) equals 9 sq.ft. 1 Guntha equals 1,089 sq.ft. (121 sq.yd.). 1 Acre equals 43,560 sq.ft. (40 Gunthas)."
+      }
+    ]
+  },
+  {
+    "category": "Gujarat Property Documents",
+    "items": [
+      {
+        "q": "What are 7/12, 8A, and Property Card records?",
+        "a": "7/12 (Satbara) and 8A are land revenue extracts commonly reviewed for agricultural or rural land in Gujarat, while a Property Card applies to surveyed urban city-survey areas. Always verify current extracts via official portals such as AnyRoR Gujarat and consult a qualified lawyer."
+      },
+      {
+        "q": "What do NA permission and BU permission mean?",
+        "a": "Non-Agricultural (NA) permission records approval to use agricultural land for residential, commercial, or industrial purposes. Building Use (BU) permission is issued by the local authority confirming a completed building conforms to approved plans. Listings on this prototype do not independently certify either status."
+      }
+    ]
+  },
+  {
+    "category": "GujRERA Basics",
+    "items": [
+      {
+        "q": "Does a listing mentioning GujRERA guarantee a clear title?",
+        "a": "No. Project registration under the Gujarat Real Estate Regulatory Authority (GujRERA) provides regulatory disclosures and timelines, but it does not replace independent title due diligence, legal review, or site inspection. Always cross-check project details on gujrera.gujarat.gov.in."
+      }
+    ]
+  },
+  {
+    "category": "Enquiries & Demo Limitations",
+    "items": [
+      {
+        "q": "Does submitting an enquiry send an email, SMS, or WhatsApp message?",
+        "a": "No. This phase is a frontend-only prototype with no backend, CRM, email, SMS, or WhatsApp API connected. Enquiry forms validate locally and display an honest demo confirmation without saving your personal contact details to LocalStorage."
+      },
+      {
+        "q": "Where are my Favourites, Compare list, and Recent Searches stored?",
+        "a": "Only non-sensitive property IDs and search filter strings are stored locally inside your browser's LocalStorage. They stay on this device and are not synced to any account or server."
+      }
+    ]
+  }
+]

@@ -1,0 +1,186 @@
+[
+  {
+    "slug": "vadodara",
+    "name": "Vadodara",
+    "district": "Vadodara",
+    "state": "Gujarat",
+    "aliases": ["baroda"],
+    "description": "Primary seed market with wide residential, commercial, and GIDC industrial coverage across west, central, and south Vadodara.",
+    "highlights": ["Established neighbourhoods in Alkapuri & Akota", "Growth corridors along Vasna-Bhayli & Gotri", "Major industrial hubs at Makarpura & Savli"],
+    "heroImage": "/images/hero-gujarat.jpg",
+    "isPrimarySeed": true,
+    "localities": [
+      { "slug": "alkapuri", "name": "Alkapuri", "aliases": ["r c dutt road", "rc dutt"], "description": "Central business and established residential district known for tree-lined streets, offices, and boutique retail.", "character": "Central · Commercial & Residential", "nearbySlugs": ["akota", "sayajigunj", "subhanpura", "gotri"] },
+      { "slug": "akota", "name": "Akota", "description": "Mature residential neighbourhood with apartment societies, independent homes, and arterial road connectivity.", "character": "Central-West · Residential", "nearbySlugs": ["alkapuri", "vasna-road", "atladara", "manjalpur"] },
+      { "slug": "gotri", "name": "Gotri", "aliases": ["gotri road"], "description": "Rapidly developed western corridor offering modern mid-rise apartments, healthcare, schools, and retail plazas.", "character": "West · Apartments & Retail", "nearbySlugs": ["alkapuri", "subhanpura", "sevasi", "bhayli"] },
+      { "slug": "bhayli", "name": "Bhayli", "description": "Low-density residential belt in west Vadodara featuring gated villa clusters, duplexes, and contemporary apartment schemes.", "character": "West · Villas & New Launches", "nearbySlugs": ["vasna-bhayli", "sevasi", "gotri", "atladara"] },
+      { "slug": "vasna-bhayli", "name": "Vasna-Bhayli", "aliases": ["vasna bhayli road", "vbr"], "description": "Prominent 24m/30m road corridor popular for larger 3–4 BHK apartments, penthouses, and showroom frontages.", "character": "West · Premium Growth Corridor", "nearbySlugs": ["bhayli", "vasna-road", "gotri", "sevasi"] },
+      { "slug": "sevasi", "name": "Sevasi", "description": "Expanding western suburb suited for independent bungalows, weekend plots, and newly launched residential projects.", "character": "West · Villas & Plots", "nearbySlugs": ["gotri", "bhayli", "vasna-bhayli", "new-alkapuri"] },
+      { "slug": "new-alkapuri", "name": "New Alkapuri", "description": "Planned residential extension bordering Gotri and Sevasi with newer apartment towers and wide internal roads.", "character": "West · New Residential", "nearbySlugs": ["gotri", "sevasi", "vasna-bhayli"] },
+      { "slug": "vasna-road", "name": "Vasna Road", "description": "Well-connected residential spine linking Akota and Vasna-Bhayli with mixed apartments and neighbourhood shops.", "character": "West · Mixed Residential", "nearbySlugs": ["akota", "vasna-bhayli", "gotri", "atladara"] },
+      { "slug": "subhanpura", "name": "Subhanpura", "description": "Quiet established residential area with mid-rise flats, duplex societies, and proximity to central Vadodara.", "character": "North-West · Established", "nearbySlugs": ["alkapuri", "gotri", "chhani", "sama"] },
+      { "slug": "karelibaug", "name": "Karelibaug", "description": "Traditional residential locality in north-east Vadodara valued for family neighbourhoods, schools, and resale homes.", "character": "North-East · Established", "nearbySlugs": ["fatehgunj", "sama", "new-vip-road", "harni"] },
+      { "slug": "fatehgunj", "name": "Fatehgunj", "description": "Historic institutional and commercial zone close to the railway station and university area.", "character": "Central-North · Mixed Use", "nearbySlugs": ["sayajigunj", "karelibaug", "sama"] },
+      { "slug": "sayajigunj", "name": "Sayajigunj", "description": "High-footfall commercial hub featuring office towers, hotels, and transit connectivity.", "character": "Central · Commercial Hub", "nearbySlugs": ["alkapuri", "fatehgunj", "akota"] },
+      { "slug": "manjalpur", "name": "Manjalpur", "description": "Large south Vadodara residential district with bungalows, apartment blocks, parks, and daily retail.", "character": "South · Residential", "nearbySlugs": ["makarpura", "tarsali", "atladara", "akota"] },
+      { "slug": "atladara", "name": "Atladara", "description": "South-west residential corridor offering budget and mid-segment apartments along Kalali-Atladara roads.", "character": "South-West · Mid-Segment", "nearbySlugs": ["akota", "vasna-road", "manjalpur", "bhayli"] },
+      { "slug": "tarsali", "name": "Tarsali", "description": "Value-oriented residential and light-commercial neighbourhood adjacent to south Vadodara industrial belts.", "character": "South · Value Residential", "nearbySlugs": ["manjalpur", "makarpura", "waghodia-road"] },
+      { "slug": "waghodia-road", "name": "Waghodia Road", "description": "Eastern corridor with plotted developments, row houses, educational campuses, and highway access.", "character": "East · Residential & Plots", "nearbySlugs": ["ajwa-road", "new-vip-road", "tarsali"] },
+      { "slug": "ajwa-road", "name": "Ajwa Road", "description": "Developing eastern zone featuring affordable apartments, row houses, and residential land options.", "character": "East · Emerging", "nearbySlugs": ["waghodia-road", "new-vip-road", "harni"] },
+      { "slug": "makarpura", "name": "Makarpura GIDC", "aliases": ["makarpura", "makarpura gidc"], "description": "Established industrial estate hosting engineering workshops, manufacturing sheds, warehouses, and industrial plots.", "character": "South · Industrial Estate", "nearbySlugs": ["manjalpur", "tarsali"], "isGidc": true },
+      { "slug": "sama", "name": "Sama", "description": "Clean north Vadodara neighbourhood with residential apartments, row houses, and quick highway access.", "character": "North · Residential", "nearbySlugs": ["sama-savli", "karelibaug", "chhani", "subhanpura"] },
+      { "slug": "sama-savli", "name": "Sama-Savli Road", "aliases": ["sama savli"], "description": "Major arterial road linking residential north Vadodara with logistics hubs and the Savli industrial belt.", "character": "North-East · Residential & Industrial Link", "nearbySlugs": ["sama", "harni", "chhani"] },
+      { "slug": "harni", "name": "Harni", "description": "Airport-adjacent north-east locality seeing steady demand for apartments, duplexes, and residential plots.", "character": "North-East · Airport Corridor", "nearbySlugs": ["karelibaug", "new-vip-road", "sama-savli"] },
+      { "slug": "new-vip-road", "name": "New VIP Road", "description": "Wide residential avenue connecting Harni, Karelibaug, and Waghodia Road with active apartment and retail stock.", "character": "East · Apartments & Retail", "nearbySlugs": ["harni", "karelibaug", "waghodia-road", "ajwa-road"] },
+      { "slug": "chhani", "name": "Chhani", "description": "Northern residential-industrial transition area offering apartments, warehouses, and highway-facing plots.", "character": "North · Mixed Residential & Logistics", "nearbySlugs": ["sama", "subhanpura", "sama-savli"] }
+    ]
+  },
+  {
+    "slug": "ahmedabad",
+    "name": "Ahmedabad",
+    "district": "Ahmedabad",
+    "state": "Gujarat",
+    "aliases": ["amdavad"],
+    "description": "Gujarat's largest urban real estate market spanning SG Highway offices, western residential zones, and Sanand/Changodar industrial parks.",
+    "highlights": ["SG Highway commercial spine", "Premium homes in Science City & Bopal", "Logistics corridors at Changodar & Sanand"],
+    "heroImage": "/images/retail-project.jpg",
+    "localities": [
+      { "slug": "sg-highway", "name": "SG Highway", "aliases": ["sarkhej gandhinagar highway"], "description": "Major commercial and mixed-use spine running along western Ahmedabad.", "character": "West · Commercial Spine", "nearbySlugs": ["science-city", "prahlad-nagar", "bopal"] },
+      { "slug": "science-city", "name": "Science City", "description": "Modern residential neighbourhood with spacious apartments and newer gated towers.", "character": "North-West · Residential", "nearbySlugs": ["sg-highway", "bopal"] },
+      { "slug": "prahlad-nagar", "name": "Prahlad Nagar", "description": "Established corporate and residential locality with Grade-A offices and retail.", "character": "West · Corporate & Living", "nearbySlugs": ["sg-highway", "bopal"] },
+      { "slug": "bopal", "name": "Bopal", "description": "Popular western suburb combining apartments, bungalows, and family amenities.", "character": "West · Suburban Residential", "nearbySlugs": ["sg-highway", "prahlad-nagar", "science-city"] },
+      { "slug": "changodar", "name": "Changodar GIDC", "aliases": ["changodar"], "description": "Active warehousing, pharma, and manufacturing corridor on NH-47.", "character": "South-West · Industrial", "nearbySlugs": ["sanand"], "isGidc": true },
+      { "slug": "sanand", "name": "Sanand GIDC", "aliases": ["sanand"], "description": "Major automotive and industrial manufacturing estate west of Ahmedabad.", "character": "West · Industrial Estate", "nearbySlugs": ["changodar", "bopal"], "isGidc": true }
+    ]
+  },
+  {
+    "slug": "surat",
+    "name": "Surat",
+    "district": "Surat",
+    "state": "Gujarat",
+    "description": "Coastal economic centre known for Vesu/Adajan residential living, Ring Road commercial trade, and Sachin/Hazira industrial zones.",
+    "highlights": ["Contemporary residential corridors in Vesu & Adajan", "Textile and trade commerce", "Industrial estates at Sachin GIDC"],
+    "heroImage": "/images/apartment-living.jpg",
+    "localities": [
+      { "slug": "vesu", "name": "Vesu", "description": "Leading residential belt featuring high-rise apartments, showrooms, and landscaped avenues.", "character": "South-West · Premium Residential", "nearbySlugs": ["adajan", "piplod"] },
+      { "slug": "adajan", "name": "Adajan", "description": "Established residential locality on the west bank of the Tapi river.", "character": "West · Established Residential", "nearbySlugs": ["vesu", "piplod"] },
+      { "slug": "piplod", "name": "Piplod", "description": "Vibrant retail, dining, and residential neighbourhood close to Dumas Road.", "character": "South-West · Retail & Residential", "nearbySlugs": ["vesu", "adajan"] },
+      { "slug": "sachin-gidc", "name": "Sachin GIDC", "aliases": ["sachin"], "description": "Industrial estate supporting textile, engineering, and warehousing units.", "character": "South · Industrial Estate", "nearbySlugs": ["vesu"], "isGidc": true }
+    ]
+  },
+  {
+    "slug": "rajkot",
+    "name": "Rajkot",
+    "district": "Rajkot",
+    "state": "Gujarat",
+    "description": "Saurashtra's commercial and engineering hub with strong bungalow demand and Metoda/Shapar industrial belts.",
+    "highlights": ["Established homes on Kalawad Road", "Retail activity on 150 Feet Ring Road", "Engineering clusters at Metoda GIDC"],
+    "heroImage": "/images/villa-exterior.jpg",
+    "localities": [
+      { "slug": "kalawad-road", "name": "Kalawad Road", "description": "Prominent residential and educational corridor in west Rajkot.", "character": "West · Residential", "nearbySlugs": ["ring-road-150"] },
+      { "slug": "ring-road-150", "name": "150 Feet Ring Road", "description": "Fast-growing commercial showroom and residential tower belt.", "character": "West · Commercial & Residential", "nearbySlugs": ["kalawad-road"] },
+      { "slug": "metoda-gidc", "name": "Metoda GIDC", "aliases": ["metoda"], "description": "Established industrial hub catering to auto parts, machining, and warehousing.", "character": "West · Industrial Estate", "nearbySlugs": ["kalawad-road"], "isGidc": true }
+    ]
+  },
+  {
+    "slug": "gandhinagar",
+    "name": "Gandhinagar",
+    "district": "Gandhinagar",
+    "state": "Gujarat",
+    "description": "Planned state capital with leafy sectors, GIFT City commercial developments, and Kudasan/Sargasan residential projects.",
+    "highlights": ["GIFT City financial district", "Planned residential sectors", "Sargasan & Kudasan growth areas"],
+    "heroImage": "/images/commercial-office.jpg",
+    "localities": [
+      { "slug": "gift-city", "name": "GIFT City", "description": "Emerging financial and IT office district with modern high-rise towers.", "character": "South-East · Commercial District", "nearbySlugs": ["kudasan", "sargasan"] },
+      { "slug": "kudasan", "name": "Kudasan", "description": "Popular residential zone offering modern apartments close to SG Highway.", "character": "South · Residential", "nearbySlugs": ["sargasan", "gift-city"] },
+      { "slug": "sargasan", "name": "Sargasan", "description": "Balanced residential and retail neighbourhood on the Ahmedabad–Gandhinagar link.", "character": "South-West · Mixed Use", "nearbySlugs": ["kudasan", "gift-city"] }
+    ]
+  },
+  {
+    "slug": "anand",
+    "name": "Anand",
+    "district": "Anand",
+    "state": "Gujarat",
+    "description": "Charotar educational and dairy region featuring calm residential layouts in Vidyanagar and Karamsad.",
+    "highlights": ["Vallabh Vidyanagar student/family market", "Independent bungalows & plots", "Central Gujarat highway link"],
+    "heroImage": "/images/villa-exterior.jpg",
+    "localities": [
+      { "slug": "vallabh-vidyanagar", "name": "Vallabh Vidyanagar", "aliases": ["vidyanagar"], "description": "University town known for family homes, student rentals, and calm avenues.", "character": "Central · Residential & Rentals", "nearbySlugs": ["karamsad"] },
+      { "slug": "karamsad", "name": "Karamsad", "description": "Suburban residential zone offering villas, duplexes, and residential plots.", "character": "West · Villas & Plots", "nearbySlugs": ["vallabh-vidyanagar"] }
+    ]
+  },
+  {
+    "slug": "bharuch",
+    "name": "Bharuch",
+    "district": "Bharuch",
+    "state": "Gujarat",
+    "description": "Strategic south-central Gujarat city serving chemical, logistics, and residential demand around Zadeshwar.",
+    "highlights": ["Zadeshwar residential corridor", "NH-48 industrial connectivity", "Close to Dahej & Ankleshwar estates"],
+    "heroImage": "/images/industrial-warehouse.jpg",
+    "localities": [
+      { "slug": "zadeshwar", "name": "Zadeshwar", "description": "Preferred residential and retail belt along NH-48.", "character": "East · Residential", "nearbySlugs": ["bholav"] },
+      { "slug": "bholav", "name": "Bholav", "description": "Mixed residential and commercial area close to central Bharuch.", "character": "Central · Mixed Use", "nearbySlugs": ["zadeshwar"] }
+    ]
+  },
+  {
+    "slug": "ankleshwar",
+    "name": "Ankleshwar",
+    "district": "Bharuch",
+    "state": "Gujarat",
+    "description": "One of India's prominent industrial townships with strong factory, chemical shed, and housing demand.",
+    "highlights": ["Ankleshwar GIDC industrial plots & sheds", "Executive housing in GIDC residential area", "NH-48 freight connectivity"],
+    "heroImage": "/images/industrial-warehouse.jpg",
+    "localities": [
+      { "slug": "ankleshwar-gidc", "name": "Ankleshwar GIDC", "description": "Dense industrial estate supporting manufacturing plants, warehouses, and logistics yards.", "character": "East · Industrial Estate", "nearbySlugs": [], "isGidc": true }
+    ]
+  },
+  {
+    "slug": "vapi",
+    "name": "Vapi",
+    "district": "Valsad",
+    "state": "Gujarat",
+    "description": "South Gujarat industrial gateway near the Maharashtra border with strong warehousing and apartment activity.",
+    "highlights": ["Vapi GIDC estates", "Chala & Gunjan residential neighbourhoods", "Direct Mumbai-Ahmedabad highway corridor"],
+    "heroImage": "/images/industrial-warehouse.jpg",
+    "localities": [
+      { "slug": "chala", "name": "Chala", "description": "Active residential and retail zone suited for families and professionals.", "character": "North · Residential", "nearbySlugs": ["vapi-gidc"] },
+      { "slug": "vapi-gidc", "name": "Vapi GIDC", "description": "Large manufacturing and industrial logistics hub.", "character": "East · Industrial Estate", "nearbySlugs": ["chala"], "isGidc": true }
+    ]
+  },
+  {
+    "slug": "navsari",
+    "name": "Navsari",
+    "district": "Navsari",
+    "state": "Gujarat",
+    "description": "Quiet coastal-belt city offering independent houses, plots, and commuter access toward Surat.",
+    "highlights": ["Independent bungalows & plots", "Calm residential living", "Rail & highway link to Surat"],
+    "heroImage": "/images/hero-gujarat.jpg",
+    "localities": [
+      { "slug": "vijalpore", "name": "Vijalpore", "description": "Developing residential zone featuring row houses and mid-rise apartments.", "character": "North-West · Residential", "nearbySlugs": [] }
+    ]
+  },
+  {
+    "slug": "jamnagar",
+    "name": "Jamnagar",
+    "district": "Jamnagar",
+    "state": "Gujarat",
+    "description": "Coastal Saurashtra market anchored by brass-parts manufacturing, energy industries, and Patel Colony living.",
+    "highlights": ["Patel Colony residential demand", "Dared GIDC industrial zone", "Strong resale market"],
+    "heroImage": "/images/retail-project.jpg",
+    "localities": [
+      { "slug": "patel-colony", "name": "Patel Colony", "description": "Well-established residential locality with independent homes and flats.", "character": "Central · Residential", "nearbySlugs": [] }
+    ]
+  },
+  {
+    "slug": "bhavnagar",
+    "name": "Bhavnagar",
+    "district": "Bhavnagar",
+    "state": "Gujarat",
+    "description": "Historic port city with established residential zones in Waghawadi Road and Kaliyabid.",
+    "highlights": ["Waghawadi Road homes & retail", "Steady local resale market", "Growing commercial corridors"],
+    "heroImage": "/images/hero-gujarat.jpg",
+    "localities": [
+      { "slug": "waghawadi-road", "name": "Waghawadi Road", "description": "Popular residential and commercial spine in Bhavnagar.", "character": "Central-South · Mixed Use", "nearbySlugs": [] }
+    ]
+  }
+]

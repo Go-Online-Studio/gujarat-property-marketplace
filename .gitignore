@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+coverage/
+.vercel
+.aistudio/
+public/assets/aistudio/
+tsconfig.tsbuildinfo
+.DS_Store
+*.log
+.env*
+!.env.example

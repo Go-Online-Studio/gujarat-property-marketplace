@@ -1,0 +1,6 @@
+{
+  "name": "Kshetra — Gujarat Property Marketplace",
+  "description": "Search-first Gujarat real estate marketplace prototype covering residential, commercial, industrial, land, projects, locality discovery, and property calculators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
