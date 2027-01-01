@@ -20,24 +20,3 @@ export interface CityRecord {
   isPrimarySeed?: boolean;
   localities: LocalityRecord[];
 }
-
-export interface PriceTrendPoint {
-  period: string;
-  apartmentPerSqFt: number;
-  villaPerSqFt: number;
-  commercialPerSqFt: number;
-}
-
-export interface LocalityInsightRecord {
-  citySlug: string;
-  cityName: string;
-  localitySlug?: string;
-  title: string;
-  overview: string;
-  connectivity: string[];
-  socialInfra: string[];
-  considerations: string[];
-  indicativeRanges: { label: string; range: string }[];
-  trends: PriceTrendPoint[];
-  isIllustrativeDemoData: true;
-}

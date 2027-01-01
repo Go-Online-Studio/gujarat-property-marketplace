@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getAllProperties } from '@/lib/data/repositories';
 import { CategoryLandingView } from '@/components/category/CategoryLandingView';
 
 export const metadata: Metadata = {
@@ -10,8 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function IndustrialPage() {
-  const properties = getAllProperties().filter((p) => p.category === 'industrial');
-
   return (
     <CategoryLandingView
       breadcrumbLabel="Industrial"
@@ -20,6 +17,8 @@ export default function IndustrialPage() {
       subtitle="Built for manufacturing and logistics teams — filter by GIDC status, clear eaves height, power capacity, loading bays, and heavy truck access."
       heroImage="/images/industrial-warehouse.jpg"
       searchTab="industrial"
+      basePath="/industrial"
+      defaultFilters={{ category: 'industrial' }}
       theme="industrial"
       quickLinks={[
         { label: 'Industrial Sheds', subtitle: 'Clear-span engineering bays', href: '/properties?category=industrial&type=industrial-shed' },
@@ -27,9 +26,8 @@ export default function IndustrialPage() {
         { label: 'Factories', subtitle: 'Production & admin premises', href: '/properties?category=industrial&type=factory' },
         { label: 'GIDC Estates Only', subtitle: 'Makarpura, Changodar, Ankleshwar', href: '/properties?category=industrial&gidc=true' },
       ]}
-      properties={properties}
-      propertiesHeading="Industrial & warehouse listings (demo)"
-      propertiesSubheading="Sample industrial properties across Gujarat estates. Always confirm GIDC/GPCB operational consents independently."
+      propertiesHeading="Industrial & warehouse listings"
+      propertiesSubheading="Illustrative demo data"
       bottomGuide={{
         title: 'Industrial due-diligence reminder',
         points: [

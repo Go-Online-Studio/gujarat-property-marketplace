@@ -20,7 +20,7 @@ export function SiteFooter() {
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-[#AAB8CC]">
               A Gujarat-focused real estate discovery prototype covering residential homes,
-              commercial spaces, industrial estates, plots, projects, and practical property calculators.
+              commercial spaces, industrial estates, plots, and practical property calculators.
             </p>
             <p className="max-w-sm text-xs leading-relaxed text-[#8EA0B8]">
               {siteConfig.demoDisclosureLong}
@@ -35,7 +35,7 @@ export function SiteFooter() {
               <li><Link href="/rent" className="hover:text-white transition-colors">Rent & Lease</Link></li>
               <li><Link href="/commercial" className="hover:text-white transition-colors">Commercial</Link></li>
               <li><Link href="/industrial" className="hover:text-white transition-colors">Industrial & GIDC</Link></li>
-              <li><Link href="/projects" className="hover:text-white transition-colors">New Projects</Link></li>
+              <li><Link href="/properties?status=under-construction,new-booking" className="hover:text-white transition-colors">Under Construction</Link></li>
               <li><Link href="/properties" className="hover:text-white transition-colors">All Listings</Link></li>
             </ul>
           </div>
@@ -70,7 +70,8 @@ export function SiteFooter() {
           <div className="lg:col-span-2">
             <h3 className="text-sm font-semibold text-white">Platform</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#AAB8CC]">
-              <li><Link href="/sell" className="hover:text-white transition-colors">Owner Enquiry</Link></li>
+              <li><Link href="/sell" className="hover:text-white transition-colors">Owner / Dealer Intake</Link></li>
+              <li><Link href="/admin" className="hover:text-white transition-colors">Main Admin Console</Link></li>
               <li><Link href="/services" className="hover:text-white transition-colors">Services</Link></li>
               <li><Link href="/about" className="hover:text-white transition-colors">About</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>

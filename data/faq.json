@@ -4,7 +4,7 @@
     "items": [
       {
         "q": "Are properties shown on Kshetra currently available for sale?",
-        "a": "No. This frontend prototype displays illustrative demo listings marked as sample data. Actual availability, asking prices, and terms must always be confirmed directly with the owner, developer, or authorised representative once live inventory is connected."
+        "a": "No. This frontend prototype displays illustrative demo listings marked as sample data. Actual availability, asking prices, and terms must always be confirmed directly with the owner, dealer, or main admin once live inventory is connected."
       },
       {
         "q": "What should I check before submitting a buying enquiry?",

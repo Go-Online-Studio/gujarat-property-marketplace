@@ -3,8 +3,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
   getAllProperties,
-  getInsightByCity,
-  getProjectById,
   getPropertyBySlug,
   getSimilarProperties,
 } from '@/lib/data/repositories';
@@ -40,15 +38,11 @@ export default async function PropertyDetailPage({
   const property = getPropertyBySlug(slug);
   if (!property) notFound();
 
-  const project = property.projectId ? getProjectById(property.projectId) : undefined;
-  const insight = getInsightByCity(property.citySlug);
   const similarProperties = getSimilarProperties(property, 6);
 
   return (
     <PropertyDetailClient
       property={property}
-      project={project}
-      insight={insight}
       similarProperties={similarProperties}
     />
   );

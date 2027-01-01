@@ -1,44 +1,44 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getAllProperties } from '@/lib/data/repositories';
 import { CategoryLandingView } from '@/components/category/CategoryLandingView';
+import { MarketSafetyBanners } from '@/components/ui/MarketSafetyBanners';
 
 export const metadata: Metadata = {
   title: 'Rent & Lease Property in Gujarat',
   description:
-    'Find furnished apartments, row houses, studio flats, commercial offices, and industrial warehouses for rent or lease in Gujarat.',
+    'Find furnished apartments, PG & student rooms, row houses, studio flats, commercial offices, and industrial warehouses for rent or lease in Gujarat.',
 };
 
 export default function RentPage() {
-  const properties = getAllProperties()
-    .filter((p) => p.intent === 'rent' || p.intent === 'lease')
-    .slice(0, 9);
-
   return (
-    <CategoryLandingView
-      breadcrumbLabel="Rent & Lease"
-      eyebrow="Rentals & commercial leases"
-      title="Furnished homes, offices & warehouses for rent"
-      subtitle="See monthly rent, security deposit, maintenance, furnishing, and available-from dates clearly upfront."
-      heroImage="/images/apartment-living.jpg"
-      searchTab="rent"
-      quickLinks={[
-        { label: 'Furnished Homes', subtitle: 'Move-in ready apartments', href: '/properties?intent=rent&category=residential&furnishing=furnished' },
-        { label: 'Semi-Furnished Flats', subtitle: '2 & 3 BHK family options', href: '/properties?intent=rent&category=residential&furnishing=semi-furnished' },
-        { label: 'Offices & Retail Rent', subtitle: 'Fitted & warm-shell suites', href: '/properties?intent=rent&category=commercial' },
-        { label: 'Warehouses for Lease', subtitle: 'Logistics & GIDC sheds', href: '/properties?intent=lease&category=industrial' },
-      ]}
-      properties={properties}
-      propertiesHeading="Rental & lease listings (demo)"
-      propertiesSubheading="Sample monthly rental and commercial/industrial lease records across Gujarat cities."
-      bottomGuide={{
-        title: 'Rental checklist',
-        points: [
-          { heading: 'Confirm total monthly cost', text: 'Check whether society maintenance, utilities, and parking charges are excluded from asking rent.' },
-          { heading: 'Review deposit & lock-in', text: 'Clarify security deposit refund terms, notice period, and annual escalation before signing.' },
-          { heading: 'Compare rent vs buy', text: 'Use our Rent vs Buy tool to evaluate multi-year cost assumptions honestly.' },
-        ],
-      }}
-    />
+    <>
+      <MarketSafetyBanners mode="rent" forceStrip />
+      <CategoryLandingView
+        breadcrumbLabel="Rent & Lease"
+        eyebrow="Rentals, PGs & commercial leases"
+        title="Furnished homes, student PGs, offices & warehouses"
+        subtitle="See monthly rent or per-bed rate, security deposit, furnishing, zero-brokerage tag, and available-from dates clearly upfront."
+        heroImage="/images/apartment-living.jpg"
+        searchTab="rent"
+        basePath="/rent"
+        defaultFilters={{ intent: 'rent' }}
+        quickLinks={[
+          { label: 'Boys & Girls PG', subtitle: 'Student rooms & shared stays', href: '/properties?intent=rent&category=residential&type=pg' },
+          { label: 'Zero-Brokerage Rentals', subtitle: 'Direct owner demo listings', href: '/properties?intent=rent&zeroBrokerage=true' },
+          { label: 'Furnished Homes', subtitle: 'Move-in ready apartments', href: '/properties?intent=rent&category=residential&furnishing=furnished' },
+          { label: 'Offices & Warehouses', subtitle: 'Commercial & GIDC leases', href: '/properties?intent=lease&category=industrial' },
+        ]}
+        propertiesHeading="Rental, PG & lease listings"
+        propertiesSubheading="Illustrative demo data"
+        bottomGuide={{
+          title: 'Rental & student safety checklist',
+          points: [
+            { heading: 'Never pay before visiting', text: 'Do not send advance token, QR scan deposit, or gate-pass fees before inspecting the flat or PG room personally.' },
+            { heading: 'Review deposit & lock-in', text: 'Clarify security deposit refund terms, notice period, and included meals/utilities in a written agreement.' },
+            { heading: 'Compare rent vs buy', text: 'Use our Rent vs Buy tool to evaluate multi-year cost assumptions honestly.' },
+          ],
+        }}
+      />
+    </>
   );
 }

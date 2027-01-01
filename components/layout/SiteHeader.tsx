@@ -10,6 +10,7 @@ import {
   GitCompareArrows,
   Heart,
   Menu,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import { MEGA_MENUS, type MegaMenuSection } from './menu-data';
@@ -175,6 +176,15 @@ export function SiteHeader() {
                   {compareIds.length}
                 </span>
               )}
+            </Link>
+
+            <Link
+              href="/admin"
+              aria-label="Main Admin Console"
+              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#E1E7EF] px-2.5 text-sm font-medium text-[#263445] hover:bg-[#F5F7FA] hover:text-[#142238] transition-colors whitespace-nowrap shrink-0"
+            >
+              <ShieldCheck className="h-4 w-4 text-[#246BFD]" />
+              <span className="hidden xl:inline">Admin</span>
             </Link>
 
             <Link
@@ -389,10 +399,11 @@ export function SiteHeader() {
 
               <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 px-1 text-sm text-[#667386]">
                 <Link href="/locations" onClick={() => setMobileOpen(false)} className="hover:text-[#142238]">Locations</Link>
-                <Link href="/projects" onClick={() => setMobileOpen(false)} className="hover:text-[#142238]">Projects</Link>
+                <Link href="/properties" onClick={() => setMobileOpen(false)} className="hover:text-[#142238]">All Listings</Link>
                 <Link href="/about" onClick={() => setMobileOpen(false)} className="hover:text-[#142238]">About</Link>
                 <Link href="/contact" onClick={() => setMobileOpen(false)} className="hover:text-[#142238]">Contact</Link>
                 <Link href="/faq" onClick={() => setMobileOpen(false)} className="hover:text-[#142238]">FAQ</Link>
+                <Link href="/admin" onClick={() => setMobileOpen(false)} className="font-semibold text-[#246BFD] hover:text-[#1857D6]">Main Admin</Link>
                 <Link href="/services" onClick={() => setMobileOpen(false)} className="hover:text-[#142238]">Services</Link>
               </div>
             </div>

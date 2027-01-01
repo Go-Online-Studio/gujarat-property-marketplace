@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flexible Property Media Gallery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white p-2 sm:p-4">
+
+  <!-- Mount Point: only the photo / YouTube / Instagram section -->
+  <div id="property-media-gallery" class="mx-auto w-full max-w-6xl"></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // 1. INPUT DATA (replace arrays with API / form data; leave [] empty if unused)
+    // ------------------------------------------------------------------
+    const CONFIG = {
+      // 'click'    = fastest page load (iframe mounts only after user clicks)
+      // 'viewport' = auto-loads Instagram iframe when scrolled near viewport
+      instagramLoadMode: 'click',
+    };
+
+    const MEDIA_DATA = {
+      photos: [
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%23e2e8f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='44' fill='%23475569'%3EPhoto 1 (replace URL)%3C/text%3E%3C/svg%3E",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%23cbd5e1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='44' fill='%23334155'%3EPhoto 2 (replace URL)%3C/text%3E%3C/svg%3E",
+      ],
+      youtubeUrls: [
+        'https://www.youtube.com/watch?v=VIDEO_ID_11',
+        'https://www.youtube.com/shorts/SHORT_ID_11',
+      ],
+      instagramUrls: [
+        'https://www.instagram.com/reel/REEL_CODE_1/',
+      ],
+    };
+
+    // ------------------------------------------------------------------
+    // 2. URL PARSERS (URL -> Embed + auto orientation detection)
+    // ------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizePhotoUrl(raw) {
+      if (typeof raw !== 'string') return null;
+      const trimmed = raw.trim();
+      if (!trimmed) return null;
+      if (/^(https?:\/\/|data:image\/|\/|\.\/|\.\.\/)/i.test(trimmed)) return trimmed;
+      return null;
+    }
+
+    function parseStartSeconds(value) {
+      if (!value) return 0;
+      if (/^\d+$/.test(value)) return parseInt(value, 10);
+      const match = value.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);
+      if (!match) return 0;
+      return (
+        (parseInt(match[1] || '0', 10) * 3600) +
+        (parseInt(match[2] || '0', 10) * 60) +
+        parseInt(match[3] || '0', 10)
+      );
+    }
+
+    function parseYouTubeUrl(raw) {
+      if (typeof raw !== 'string') return null;
+      let url;
+      try { url = new URL(raw.trim()); } catch { return null; }
+
+      const host = url.hostname.toLowerCase();
+      const isYT =
+        host === 'youtu.be' ||
+        /(^|\.)youtube\.com$/.test(host) ||
+        /(^|\.)youtube-nocookie\.com$/.test(host);
+      if (!isYT) return null;
+
+      let id = '';
+      let isShort = false;
+
+      if (host === 'youtu.be') {
+        id = url.pathname.split('/').filter(Boolean)[0] || '';
+      } else {
+        const parts = url.pathname.split('/').filter(Boolean);
+        if (parts[0] === 'watch') id = url.searchParams.get('v') || '';
+        else if (parts[0] === 'shorts' && parts[1]) { id = parts[1]; isShort = true; }
+        else if ((parts[0] === 'embed' || parts[0] === 'live') && parts[1]) id = parts[1];
+      }
+
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+
+      const startSec = parseStartSeconds(url.searchParams.get('t') || url.searchParams.get('start'));
+      const params = new URLSearchParams({ rel: '0', autoplay: '1' });
+      if (startSec > 0) params.set('start', String(startSec));
+
+      return {
+        rawUrl: raw.trim(),
+        id,
+        orientation: isShort ? 'vertical' : 'horizontal',
+        embedUrl: `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`,
+        thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      };
+    }
+
+    function parseInstagramUrl(raw) {
+      if (typeof raw !== 'string') return null;
+      let url;
+      try { url = new URL(raw.trim()); } catch { return null; }
+
+      const host = url.hostname.toLowerCase();
+      if (!/(^|\.)instagram\.com$/.test(host)) return null;
+
+      // Matches /reel/, /reels/ (normalized to /reel/), /p/, /tv/ with optional /username/ prefix
+      // Rejects /stories/, profiles, and non-post URLs
+      const match = url.pathname.match(/^\/(?:[^/]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]+)(?:\/embed)?\/?$/i);
+      if (!match) return null;
+
+      const rawType = match[1].toLowerCase();
+      const type = rawType === 'reels' ? 'reel' : rawType;
+      const code = match[2];
+
+      return {
+        rawUrl: raw.trim(),
+        code,
+        type,
+        orientation: 'vertical', // /reel/ & /tv/ = 9:16, /p/ = 4:5 or 1:1
+        embedUrl: `https://www.instagram.com/${type}/${code}/embed/`,
+        permalink: `https://www.instagram.com/${type}/${code}/`,
+      };
+    }
+
+    // ------------------------------------------------------------------
+    // 3. STATE
+    // ------------------------------------------------------------------
+    const parsed = {
+      photos: (MEDIA_DATA.photos || []).map(sanitizePhotoUrl).filter(Boolean),
+      youtube: (MEDIA_DATA.youtubeUrls || []).map(parseYouTubeUrl).filter(Boolean),
+      instagram: (MEDIA_DATA.instagramUrls || []).map(parseInstagramUrl).filter(Boolean),
+    };
+
+    const availableTypes = [];
+    if (parsed.photos.length) availableTypes.push('photos');
+    if (parsed.youtube.length) availableTypes.push('youtube');
+    if (parsed.instagram.length) availableTypes.push('instagram');
+
+    const state = {
+      activeTab: availableTypes[0] || null,
+      index: { photos: 0, youtube: 0, instagram: 0 },
+      loaded: { youtube: false, instagram: false },
+    };
+
+    const root = document.getElementById('property-media-gallery');
+    const desktopMQ = window.matchMedia('(min-width: 1024px)');
+    let igObserver = null;
+    let touchStart = null;
+
+    // ------------------------------------------------------------------
+    // 4. SMALL UI PIECES (only functional controls)
+    // ------------------------------------------------------------------
+    function renderArrows(type, count) {
+      if (count <= 1) return '';
+      return `
+        <button type="button" data-action="prev" data-type="${type}" aria-label="Previous ${type}"
+          class="absolute left-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow hover:bg-white">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" data-action="next" data-type="${type}" aria-label="Next ${type}"
+          class="absolute right-2.5 top-1/2 z-20 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-slate-800 shadow hover:bg-white">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      `;
+    }
+
+    function renderBadge(label, current, total) {
+      return `
+        <div class="pointer-events-none absolute left-2.5 top-2.5 z-20 flex items-center gap-1.5 rounded-full bg-slate-900/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+          <span>${label}</span>
+          <span class="opacity-80">${current + 1}/${total}</span>
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // 5. CARD RENDERERS
+    // ------------------------------------------------------------------
+    function renderPhotosCard(sizeClass) {
+      const { photos } = parsed;
+      const idx = state.index.photos;
+      const slides = photos
+        .map((url, i) => `
+          <div class="h-full w-full shrink-0 bg-slate-100">
+            <img src="${escapeHtml(url)}" alt="Property photo ${i + 1}" loading="${i === 0 ? 'eager' : 'lazy'}"
+              class="h-full w-full object-cover" />
+          </div>
+        `)
+        .join('');
+
+      const dots = photos.length > 1
+        ? `<div class="absolute bottom-2.5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-slate-900/50 px-2 py-1 backdrop-blur-sm">
+            ${photos.map((_, i) => `
+              <button type="button" data-action="goto" data-type="photos" data-index="${i}" aria-label="Go to photo ${i + 1}"
+                class="h-1.5 rounded-full transition-all ${i === idx ? 'w-4 bg-white' : 'w-1.5 bg-white/55'}"></button>
+            `).join('')}
+          </div>`
+        : '';
+
+      return `
+        <div data-slot="photos" data-photos-stage class="relative overflow-hidden rounded-2xl bg-slate-100 ${sizeClass}">
+          <div data-photos-track class="flex h-full w-full transition-transform duration-300 ease-out"
+            style="transform: translateX(-${idx * 100}%);">
+            ${slides}
+          </div>
+          ${renderBadge('Photos', idx, photos.length)}
+          ${renderArrows('photos', photos.length)}
+          ${dots}
+        </div>
+      `;
+    }
+
+    function getYouTubeInnerHtml(item) {
+      if (state.loaded.youtube) {
+        return `
+          <iframe src="${escapeHtml(item.embedUrl)}" title="YouTube property video"
+            class="h-full w-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>
+        `;
+      }
+      return `
+        <button type="button" data-action="load-youtube"
+          class="group relative flex h-full w-full items-center justify-center bg-slate-900">
+          <img src="${escapeHtml(item.thumbnailUrl)}" alt="YouTube video preview" loading="lazy"
+            onerror="this.classList.add('hidden')"
+            class="h-full w-full object-cover opacity-90 transition group-hover:scale-105 group-hover:opacity-100" />
+          <span class="absolute flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white shadow-lg transition group-hover:scale-110">
+            <svg class="ml-0.5 h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </button>
+      `;
+    }
+
+    function renderYouTubeCard(sizeClass) {
+      const { youtube } = parsed;
+      const idx = state.index.youtube;
+      const item = youtube[idx];
+      const label = item.orientation === 'vertical' ? 'YouTube Short' : 'YouTube';
+      return `
+        <div data-slot="youtube" class="relative overflow-hidden rounded-2xl bg-slate-900 ${sizeClass}">
+          <div data-yt-body class="h-full w-full">
+            ${getYouTubeInnerHtml(item)}
+          </div>
+          ${renderBadge(label, idx, youtube.length)}
+          ${renderArrows('youtube', youtube.length)}
+        </div>
+      `;
+    }
+
+    function getInstagramInnerHtml(item) {
+      const body = state.loaded.instagram
+        ? `
+          <iframe src="${escapeHtml(item.embedUrl)}" title="Instagram embed"
+            class="min-h-0 w-full flex-1 border-0 bg-white"
+            loading="lazy" scrolling="yes" allowtransparency="true"
+            allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"></iframe>
+          <div class="shrink-0 border-t border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] leading-snug text-amber-800">
+            If this post looks broken or unavailable, open it directly on Instagram.
+          </div>
+        `
+        : `
+          <div data-ig-facade class="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 bg-gradient-to-br from-fuchsia-50 via-white to-amber-50 p-4 text-center">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-violet-600 text-white shadow">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <button type="button" data-action="load-instagram"
+              class="rounded-full bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800">
+              Load Instagram ${item.type === 'reel' ? 'Reel' : 'Post'}
+            </button>
+          </div>
+        `;
+
+      return `
+        ${body}
+        <div class="flex shrink-0 items-center justify-end border-t border-slate-200 bg-white px-3 py-2 text-xs">
+          <a href="${escapeHtml(item.permalink)}" target="_blank" rel="noopener noreferrer"
+            class="font-medium text-slate-700 hover:text-slate-900 hover:underline">
+            Open on Instagram &#8599;
+          </a>
+        </div>
+      `;
+    }
+
+    function renderInstagramCard(sizeClass) {
+      const { instagram } = parsed;
+      const idx = state.index.instagram;
+      const item = instagram[idx];
+      return `
+        <div data-slot="instagram" class="relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white ${sizeClass}">
+          <div data-ig-body class="flex min-h-0 flex-1 flex-col pt-9">
+            ${getInstagramInnerHtml(item)}
+          </div>
+          ${renderBadge('Instagram', idx, instagram.length)}
+          ${renderArrows('instagram', instagram.length)}
+        </div>
+      `;
+    }
+
+    // ------------------------------------------------------------------
+    // 6. RESPONSIVE LAYOUT MATRIX (Option A Bento + Mobile Tabbed Switcher)
+    // ------------------------------------------------------------------
+    function renderDesktop() {
+      const hasP = parsed.photos.length > 0;
+      const hasY = parsed.youtube.length > 0;
+      const hasI = parsed.instagram.length > 0;
+      const ytAllVertical = hasY && parsed.youtube.every((v) => v.orientation === 'vertical');
+
+      // All 3 media types present
+      if (hasP && hasY && hasI) {
+        if (ytAllVertical) {
+          // Wide screens (xl): 3-col bento; 1024px–1279px: 2-col stacked so IG stays >= 326px
+          return `
+            <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(326px,370px)] xl:h-[540px] xl:grid-cols-[minmax(0,1.4fr)_minmax(250px,295px)_minmax(326px,360px)]">
+              ${renderPhotosCard('min-h-[380px] lg:h-full')}
+              <div class="flex flex-col gap-3 xl:contents">
+                ${renderYouTubeCard('aspect-[9/16] max-h-[420px] w-full shrink-0 xl:aspect-auto xl:h-full xl:max-h-none')}
+                ${renderInstagramCard('min-h-[380px] flex-1 xl:h-full xl:min-h-0')}
+              </div>
+            </div>
+          `;
+        }
+        // Horizontal YouTube: Photos hero left + stacked YT (16:9) & IG right
+        return `
+          <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(326px,390px)] lg:items-stretch">
+            ${renderPhotosCard('min-h-[380px] lg:h-full')}
+            <div class="flex flex-col gap-3">
+              ${renderYouTubeCard('aspect-video w-full shrink-0')}
+              ${renderInstagramCard('min-h-[380px] flex-1')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 2 media types present
+      if (hasP && hasY) {
+        return ytAllVertical
+          ? `<div class="grid grid-cols-1 gap-3 lg:h-[540px] lg:grid-cols-[minmax(0,1fr)_minmax(280px,340px)]">
+              ${renderPhotosCard('h-full')}
+              ${renderYouTubeCard('h-full')}
+            </div>`
+          : `<div class="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:items-stretch">
+              ${renderPhotosCard('min-h-[320px] lg:h-full')}
+              ${renderYouTubeCard('aspect-video w-full')}
+            </div>`;
+      }
+
+      if (hasP && hasI) {
+        return `
+          <div class="grid grid-cols-1 gap-3 lg:h-[520px] lg:grid-cols-[minmax(0,1fr)_minmax(326px,380px)]">
+            ${renderPhotosCard('h-full')}
+            ${renderInstagramCard('h-full')}
+          </div>
+        `;
+      }
+
+      if (hasY && hasI) {
+        return ytAllVertical
+          ? `<div class="mx-auto grid max-w-3xl grid-cols-1 gap-3 lg:h-[540px] lg:grid-cols-[minmax(260px,320px)_minmax(326px,360px)] lg:justify-center">
+              ${renderYouTubeCard('h-full')}
+              ${renderInstagramCard('h-full')}
+            </div>`
+          : `<div class="grid grid-cols-1 gap-3 lg:h-[500px] lg:grid-cols-[minmax(0,1.4fr)_minmax(326px,380px)]">
+              ${renderYouTubeCard('h-full')}
+              ${renderInstagramCard('h-full')}
+            </div>`;
+      }
+
+      // Single media type present (Photos expands full width, no side thumbs)
+      if (hasP) return renderPhotosCard('aspect-[4/3] sm:aspect-[16/9] max-h-[540px] w-full');
+      if (hasY) {
+        return ytAllVertical
+          ? renderYouTubeCard('mx-auto aspect-[9/16] max-h-[600px] w-full max-w-[340px]')
+          : renderYouTubeCard('mx-auto aspect-video w-full max-w-4xl');
+      }
+      return renderInstagramCard('mx-auto h-[540px] w-full max-w-[380px]');
+    }
+
+    function renderMobile() {
+      const labels = {
+        photos: `Photos (${parsed.photos.length})`,
+        youtube: `YouTube (${parsed.youtube.length})`,
+        instagram: `Instagram (${parsed.instagram.length})`,
+      };
+
+      // Hide tab bar automatically when only 1 media type exists
+      const tabs = availableTypes.length > 1
+        ? `<div role="tablist" class="mb-2.5 grid gap-1 rounded-xl bg-slate-100 p-1" style="grid-template-columns: repeat(${availableTypes.length}, minmax(0, 1fr));">
+            ${availableTypes.map((type) => {
+              const active = state.activeTab === type;
+              return `
+                <button type="button" role="tab" aria-selected="${active}" data-action="tab" data-tab="${type}"
+                  class="rounded-lg px-2 py-2 text-xs font-medium transition ${active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">
+                  ${labels[type]}
+                </button>
+              `;
+            }).join('')}
+          </div>`
+        : '';
+
+      let panel = '';
+      if (state.activeTab === 'photos') {
+        panel = renderPhotosCard('aspect-[4/3] sm:aspect-[16/10] w-full');
+      } else if (state.activeTab === 'youtube') {
+        const isVert = parsed.youtube[state.index.youtube].orientation === 'vertical';
+        panel = isVert
+          ? renderYouTubeCard('mx-auto aspect-[9/16] max-h-[560px] w-full max-w-[340px]')
+          : renderYouTubeCard('aspect-video w-full');
+      } else if (state.activeTab === 'instagram') {
+        panel = renderInstagramCard('mx-auto h-[500px] w-full max-w-[400px]');
+      }
+
+      return `${tabs}${panel}`;
+    }
+
+    // ------------------------------------------------------------------
+    // 7. TARGETED MOUNTERS (never interrupt playing sibling iframes)
+    // ------------------------------------------------------------------
+    function mountYouTubeSlot() {
+      const body = root.querySelector('[data-yt-body]');
+      if (!body) return;
+      body.innerHTML = getYouTubeInnerHtml(parsed.youtube[state.index.youtube]);
+    }
+
+    function mountInstagramSlot() {
+      const body = root.querySelector('[data-ig-body]');
+      if (!body) return;
+      body.innerHTML = getInstagramInnerHtml(parsed.instagram[state.index.instagram]);
+    }
+
+    function setupInstagramObserver() {
+      if (igObserver) { igObserver.disconnect(); igObserver = null; }
+      if (CONFIG.instagramLoadMode !== 'viewport' || state.loaded.instagram) return;
+
+      const facade = root.querySelector('[data-ig-facade]');
+      if (!facade || !('IntersectionObserver' in window)) return;
+
+      igObserver = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          igObserver.disconnect();
+          igObserver = null;
+          state.loaded.instagram = true;
+          mountInstagramSlot();
+        }
+      }, { rootMargin: '200px 0px' });
+
+      igObserver.observe(facade);
+    }
+
+    function render() {
+      if (igObserver) { igObserver.disconnect(); igObserver = null; }
+
+      if (!availableTypes.length) {
+        root.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-400">No media added</div>`;
+        return;
+      }
+
+      root.innerHTML = desktopMQ.matches ? renderDesktop() : renderMobile();
+      setupInstagramObserver();
+    }
+
+    // ------------------------------------------------------------------
+    // 8. EVENTS (delegated; unmounts iframes on slide or tab change)
+    // ------------------------------------------------------------------
+    function stepSlide(type, delta) {
+      const total = parsed[type].length;
+      if (total <= 1) return;
+      state.index[type] = (state.index[type] + delta + total) % total;
+
+      if (type === 'photos') {
+        // Update track position + dots without re-rendering video slots
+        const track = root.querySelector('[data-photos-track]');
+        if (track) track.style.transform = `translateX(-${state.index.photos * 100}%)`;
+        const counter = root.querySelector('[data-slot="photos"] .opacity-80');
+        if (counter) counter.textContent = `${state.index.photos + 1}/${total}`;
+        root.querySelectorAll('[data-action="goto"][data-type="photos"]').forEach((dot, i) => {
+          dot.classList.toggle('w-4', i === state.index.photos);
+          dot.classList.toggle('bg-white', i === state.index.photos);
+          dot.classList.toggle('w-1.5', i !== state.index.photos);
+          dot.classList.toggle('bg-white/55', i !== state.index.photos);
+        });
+        return;
+      }
+
+      // Leaving a video slide unmounts its iframe so background audio stops
+      if (type === 'youtube') {
+        state.loaded.youtube = false;
+        const slot = root.querySelector('[data-slot="youtube"]');
+        if (slot) {
+          const item = parsed.youtube[state.index.youtube];
+          const badgeSpans = slot.querySelectorAll('div > span');
+          if (badgeSpans[0]) badgeSpans[0].textContent = item.orientation === 'vertical' ? 'YouTube Short' : 'YouTube';
+          if (badgeSpans[1]) badgeSpans[1].textContent = `${state.index.youtube + 1}/${total}`;
+          if (!desktopMQ.matches) render(); // Resize aspect ratio on mobile if switching 16:9 <-> 9:16
+          else mountYouTubeSlot();
+        }
+      } else if (type === 'instagram') {
+        state.loaded.instagram = false;
+        const slot = root.querySelector('[data-slot="instagram"]');
+        if (slot) {
+          const counter = slot.querySelector('.opacity-80');
+          if (counter) counter.textContent = `${state.index.instagram + 1}/${total}`;
+          mountInstagramSlot();
+          setupInstagramObserver();
+        }
+      }
+    }
+
+    root.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === 'prev') stepSlide(btn.dataset.type, -1);
+      else if (action === 'next') stepSlide(btn.dataset.type, 1);
+      else if (action === 'goto' && btn.dataset.type === 'photos') {
+        const target = parseInt(btn.dataset.index, 10);
+        stepSlide('photos', target - state.index.photos);
+      } else if (action === 'load-youtube') {
+        state.loaded.youtube = true;
+        mountYouTubeSlot();
+      } else if (action === 'load-instagram') {
+        state.loaded.instagram = true;
+        mountInstagramSlot();
+      } else if (action === 'tab') {
+        const nextTab = btn.dataset.tab;
+        if (nextTab === state.activeTab) return;
+        state.loaded.youtube = false;
+        state.loaded.instagram = false;
+        state.activeTab = nextTab;
+        render();
+      }
+    });
+
+    // Touch swipe for Photos carousel
+    root.addEventListener('touchstart', (e) => {
+      if (!e.target.closest('[data-photos-stage]')) return;
+      const t = e.touches[0];
+      touchStart = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+
+    root.addEventListener('touchend', (e) => {
+      if (!touchStart) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStart.x;
+      const dy = t.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        stepSlide('photos', dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    // Only re-render when crossing the 1024px breakpoint
+    desktopMQ.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>

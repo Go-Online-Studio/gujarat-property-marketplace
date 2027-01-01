@@ -30,8 +30,8 @@ const SERVICES = [
     href: '/tools',
   },
   {
-    title: 'Owner & partner enquiries',
-    body: 'Structured enquiry forms for owners, dealers, and developers to share inventory details. This demo phase records submissions locally without publishing live listings.',
+    title: 'Owner & dealer enquiries',
+    body: 'Structured listing intake forms for owners and dealers, overseen alongside buyers inside the Main Admin console. This demo phase records submissions in session memory without publishing live listings.',
     href: '/sell',
   },
 ];

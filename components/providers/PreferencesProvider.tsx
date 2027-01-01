@@ -15,10 +15,55 @@ import {
   saveRecentSearches,
 } from '@/lib/storage/preferences';
 import type { RecentSearchRecord } from '@/types/search';
+import type { PropertyRecord } from '@/types/property';
 
 interface ToastState {
   message: string;
   tone?: 'default' | 'warning' | 'success';
+}
+
+export type ManagedRole = 'buyer' | 'owner' | 'dealer';
+
+export interface ManagedAccount {
+  id: string;
+  name: string;
+  role: ManagedRole;
+  city: string;
+  active: boolean;
+  activityNote: string;
+}
+
+const INITIAL_MANAGED_ACCOUNTS: ManagedAccount[] = [
+  { id: 'acct-b1', name: 'A. Trivedi (Sample Buyer)', role: 'buyer', city: 'Vadodara', active: true, activityNote: 'Shortlisted 3 BHK in Gotri' },
+  { id: 'acct-b2', name: 'P. Solanki (Sample Buyer)', role: 'buyer', city: 'Anand', active: true, activityNote: 'Browsing student PG rooms' },
+  { id: 'acct-b3', name: 'V. Joshi (Sample Buyer)', role: 'buyer', city: 'Ahmedabad', active: true, activityNote: 'Comparing SG Highway offices' },
+  { id: 'acct-o1', name: 'R. Patel (Sample Owner)', role: 'owner', city: 'Vadodara', active: true, activityNote: 'Listed 3 BHK apartment & PG' },
+  { id: 'acct-o2', name: 'M. Shah (Sample Owner)', role: 'owner', city: 'Ahmedabad', active: true, activityNote: 'Listed 2 BHK rental in Bopal' },
+  { id: 'acct-o3', name: 'K. Desai (Sample Owner)', role: 'owner', city: 'Rajkot', active: true, activityNote: 'Listed bungalow on Kalawad Rd' },
+  { id: 'acct-d1', name: 'Aarav Realty Advisory (Demo)', role: 'dealer', city: 'Vadodara', active: true, activityNote: 'Managing residential & office stock' },
+  { id: 'acct-d2', name: 'Kutch-Gujarat Estates (Demo)', role: 'dealer', city: 'Ahmedabad', active: true, activityNote: 'Managing residential & GIDC units' },
+  { id: 'acct-d3', name: 'Charotar Property Desk (Demo)', role: 'dealer', city: 'Anand', active: true, activityNote: 'Managing student PG & rentals' },
+];
+
+export interface SessionEnquiryRecord {
+  propertyId: string;
+  propertyTitle: string;
+  propertySlug: string;
+  locality: string;
+  city: string;
+  roleLabel: string;
+  timestamp: number;
+  enquirerType: 'buyer' | 'dealer';
+}
+
+export interface SessionReportRecord {
+  id: string;
+  propertyId: string;
+  propertyTitle: string;
+  reasons: string[];
+  details?: string;
+  status: 'open' | 'resolved' | 'dismissed';
+  timestamp: number;
 }
 
 interface PreferencesContextValue {
@@ -41,6 +86,22 @@ interface PreferencesContextValue {
   clearRecentSearches: () => void;
   setPreferredCity: (citySlug: string) => void;
   notify: (message: string, tone?: 'default' | 'warning' | 'success') => void;
+  unlockedPropertyIds: string[];
+  enquiriesLog: SessionEnquiryRecord[];
+  reportRecords: SessionReportRecord[];
+  demoListings: PropertyRecord[];
+  pausedListingIds: string[];
+  managedAccounts: ManagedAccount[];
+  isPropertyUnlocked: (propertyId: string) => boolean;
+  markPropertyEnquired: (record: Omit<SessionEnquiryRecord, 'timestamp'>) => void;
+  recordPropertyReport: (record: Omit<SessionReportRecord, 'id' | 'status' | 'timestamp'>) => void;
+  updateReportStatus: (id: string, status: 'open' | 'resolved' | 'dismissed') => void;
+  addDemoListing: (listing: PropertyRecord) => void;
+  removeDemoListing: (id: string) => void;
+  toggleListingPaused: (id: string) => void;
+  updateAccountRole: (id: string, role: ManagedRole) => void;
+  toggleAccountActive: (id: string) => void;
+  addManagedAccount: (acct: Omit<ManagedAccount, 'id' | 'active'>) => void;
 }
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
@@ -53,6 +114,13 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
   const [recentSearches, setRecentSearches] = useState<RecentSearchRecord[]>([]);
   const [preferredCity, setPreferredCityState] = useState<string>('vadodara');
   const [toast, setToast] = useState<ToastState | null>(null);
+  // Session-only memory (zero PII written to localStorage)
+  const [unlockedPropertyIds, setUnlockedPropertyIds] = useState<string[]>([]);
+  const [enquiriesLog, setEnquiriesLog] = useState<SessionEnquiryRecord[]>([]);
+  const [reportRecords, setReportRecords] = useState<SessionReportRecord[]>([]);
+  const [demoListings, setDemoListings] = useState<PropertyRecord[]>([]);
+  const [pausedListingIds, setPausedListingIds] = useState<string[]>([]);
+  const [managedAccounts, setManagedAccounts] = useState<ManagedAccount[]>(INITIAL_MANAGED_ACCOUNTS);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -179,6 +247,102 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
     savePreferredCity(citySlug);
   }, []);
 
+  const isPropertyUnlocked = useCallback(
+    (propertyId: string) => unlockedPropertyIds.includes(propertyId),
+    [unlockedPropertyIds]
+  );
+
+  const markPropertyEnquired = useCallback(
+    (record: Omit<SessionEnquiryRecord, 'timestamp'>) => {
+      setUnlockedPropertyIds((prev) =>
+        prev.includes(record.propertyId) ? prev : [...prev, record.propertyId]
+      );
+      setEnquiriesLog((prev) => [
+        { ...record, timestamp: Date.now() },
+        ...prev,
+      ]);
+      notify(`Demo enquiry linked to "${record.propertyTitle}".`, 'success');
+    },
+    [notify]
+  );
+
+  const recordPropertyReport = useCallback(
+    (record: Omit<SessionReportRecord, 'id' | 'status' | 'timestamp'>) => {
+      const id = `RPT-${Date.now()}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+      setReportRecords((prev) => [
+        { ...record, id, status: 'open', timestamp: Date.now() },
+        ...prev,
+      ]);
+      notify(`Report recorded for "${record.propertyTitle}" (session demo).`, 'warning');
+    },
+    [notify]
+  );
+
+  const updateReportStatus = useCallback(
+    (id: string, status: 'open' | 'resolved' | 'dismissed') => {
+      setReportRecords((prev) =>
+        prev.map((r) => (r.id === id ? { ...r, status } : r))
+      );
+      notify(`Report marked ${status} (Main Admin session).`, 'success');
+    },
+    [notify]
+  );
+
+  const addDemoListing = useCallback(
+    (listing: PropertyRecord) => {
+      setDemoListings((prev) => [listing, ...prev]);
+      notify(`Added "${listing.title}" to Main Admin session queue.`, 'success');
+    },
+    [notify]
+  );
+
+  const removeDemoListing = useCallback(
+    (id: string) => {
+      setDemoListings((prev) => prev.filter((item) => item.id !== id));
+      notify('Removed draft listing from session.', 'default');
+    },
+    [notify]
+  );
+
+  const toggleListingPaused = useCallback(
+    (id: string) => {
+      setPausedListingIds((prev) =>
+        prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+      );
+      notify('Updated listing visibility status (session demo).', 'default');
+    },
+    [notify]
+  );
+
+  const updateAccountRole = useCallback(
+    (id: string, role: ManagedRole) => {
+      setManagedAccounts((prev) =>
+        prev.map((a) => (a.id === id ? { ...a, role } : a))
+      );
+      notify(`Updated role to ${role} (Main Admin session).`, 'success');
+    },
+    [notify]
+  );
+
+  const toggleAccountActive = useCallback(
+    (id: string) => {
+      setManagedAccounts((prev) =>
+        prev.map((a) => (a.id === id ? { ...a, active: !a.active } : a))
+      );
+      notify('Updated account status (Main Admin session).', 'default');
+    },
+    [notify]
+  );
+
+  const addManagedAccount = useCallback(
+    (acct: Omit<ManagedAccount, 'id' | 'active'>) => {
+      const id = `acct-${acct.role[0]}-${Date.now().toString(36)}`;
+      setManagedAccounts((prev) => [{ ...acct, id, active: true }, ...prev]);
+      notify(`Added ${acct.role} record "${acct.name}" (session demo).`, 'success');
+    },
+    [notify]
+  );
+
   return (
     <PreferencesContext.Provider
       value={{
@@ -201,6 +365,22 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
         clearRecentSearches,
         setPreferredCity,
         notify,
+        unlockedPropertyIds,
+        enquiriesLog,
+        reportRecords,
+        demoListings,
+        pausedListingIds,
+        managedAccounts,
+        isPropertyUnlocked,
+        markPropertyEnquired,
+        recordPropertyReport,
+        updateReportStatus,
+        addDemoListing,
+        removeDemoListing,
+        toggleListingPaused,
+        updateAccountRole,
+        toggleAccountActive,
+        addManagedAccount,
       }}
     >
       {children}

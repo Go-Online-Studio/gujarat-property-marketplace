@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
       <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy (Draft)' }]} />
       <article className="mt-2 rounded-2xl border border-[#E1E7EF] bg-white p-6 sm:p-10 space-y-5 text-sm leading-relaxed text-[#263445]">
         <div className="rounded-xl border border-[#F0D59B] bg-[#FEF6E4] p-4 text-xs font-medium text-[#7A5000]">
-          Developer draft notice: This privacy policy is placeholder copy for the frontend prototype and requires formal business and legal review before public launch.
+          Draft notice: This privacy policy is placeholder copy for the frontend prototype and requires formal business and legal review before public launch.
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#142238]">
           Privacy Policy (Draft)

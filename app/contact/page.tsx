@@ -5,8 +5,8 @@ import { EnquiryForm } from '@/components/forms/EnquiryForm';
 import { hasConfiguredEmail, hasConfiguredPhone, siteConfig } from '@/lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'Contact & Partner Enquiries',
-  description: 'Submit a general contact, dealer, builder, commercial, or industrial enquiry to Kshetra.',
+  title: 'Contact & Enquiries',
+  description: 'Submit a general buyer, owner, dealer, commercial, or industrial enquiry to Kshetra.',
 };
 
 export default async function ContactPage({
@@ -16,9 +16,9 @@ export default async function ContactPage({
 }) {
   const { topic } = await searchParams;
   const topicLabels: Record<string, string> = {
-    dealer: 'Agent / dealer enquiry',
-    builder: 'Builder / developer enquiry',
-    project: 'Project showcase enquiry',
+    buyer: 'Buyer enquiry',
+    owner: 'Owner enquiry',
+    dealer: 'Dealer enquiry',
     commercial: 'Commercial inventory enquiry',
     industrial: 'Industrial inventory enquiry',
   };
@@ -33,9 +33,8 @@ export default async function ContactPage({
             {label ?? 'Contact Kshetra'}
           </h1>
           <p className="text-sm leading-relaxed text-[#667386]">
-            Use this form for general questions, buyer/tenant assistance requests, or dealer and
-            developer partnership enquiries. No email, SMS, WhatsApp API, or CRM backend is connected
-            in this frontend prototype.
+            Use this form for buyer, owner, or dealer enquiries across Gujarat. No email, SMS,
+            WhatsApp API, or CRM backend is connected in this frontend prototype.
           </p>
 
           <div className="rounded-2xl border border-[#E1E7EF] bg-white p-5 space-y-3 text-sm">

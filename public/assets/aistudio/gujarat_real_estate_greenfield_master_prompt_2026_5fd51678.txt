@@ -1,0 +1,1908 @@
+MASTER GREENFIELD BUILD PROMPT — GUJARAT REAL ESTATE MARKETPLACE 2026
+A complete, modern, 99acres-inspired property discovery platform — built from scratch
+
+PROJECT TYPE: GREENFIELD FRONTEND BUILD
+PRIMARY MARKET: GUJARAT, INDIA
+INITIAL INVENTORY FOCUS: VADODARA, WITH GUJARAT-WIDE CITY SUPPORT
+REFERENCE EXPERIENCE: https://www.99acres.com/
+IMPLEMENTATION: RESPONSIVE, MULTI-PAGE, FULLY INTERACTIVE FRONTEND
+DEFAULT DATA SOURCE: LOCAL JSON FIXTURES
+BACKEND: NOT INCLUDED IN THIS PHASE
+
+======================================================================
+0. THE MOST IMPORTANT INSTRUCTION — BUILD A NEW WEBSITE, NOT A RESKIN
+======================================================================
+
+Act as a principal product designer, senior real-estate marketplace UX architect, visual design director and senior Next.js frontend engineer. You have experience building large Indian property-search products.
+
+Build a complete property marketplace from the ground up. This is NOT a request to make small changes to an old website, apply a new colour palette to old components, or create only a homepage mockup. I previously tried a basic website and a separate visual upgrade. Both failed to deliver the level of design, functionality, tools and animation required. Treat this document as the new source of truth and create a substantially better experience from a clean product and UI architecture.
+
+The website should have the usability, breadth and interaction patterns people recognise from a major Indian property portal such as 99acres, while maintaining an original brand identity and a more refined, contemporary 2026 design system. Use 99acres as a functional and information-architecture reference — not as a source for copied code, logos, trademarked artwork, exact text, or pixel-for-pixel page layouts.
+
+GREENFIELD MEANS:
+- Do not inherit the previous website's visual design, page composition, weak card styles, old navigation, or basic search UI.
+- Inspect the current workspace first so you understand its framework, package manager, installed libraries, brand assets, logo, images and any genuine business configuration.
+- Preserve useful user-owned assets and real business details, such as the logo, approved property photographs, brand name, contact information and project configuration.
+- Rebuild the product experience, component system, page layouts, interactions and styling as a coherent new website.
+- Reuse existing source code only when it is genuinely useful, correct, modern and consistent with this new specification. Do not preserve old UI merely to avoid rewriting it.
+- Do not delete unrelated user files or assets. Do not wipe the repository blindly.
+- If the workspace has no suitable application, create a clean Next.js App Router project with TypeScript and Tailwind CSS.
+- If a suitable Next.js application already exists, retain its working package manager and build setup where practical, but rebuild the frontend UI from this specification.
+
+Do not stop after producing a plan, wireframe, design description or static homepage. Implement the working website in the project, run it, inspect it in a browser when tools are available, test the important interactions and fix issues.
+
+The expected result is a credible, production-quality frontend prototype — not a generic agency website, not a SaaS dashboard, not a Bootstrap demo and not a simple collection of property cards.
+
+======================================================================
+1. PRODUCT VISION AND BUSINESS GOALS
+======================================================================
+
+Create a Gujarat-focused real-estate marketplace where people and businesses can discover, shortlist, compare and enquire about:
+- Residential properties for sale.
+- Residential properties for rent.
+- Residential plots and land.
+- Commercial properties for sale, rent and lease.
+- Industrial properties for sale and lease.
+- Warehouses, factories, godowns and industrial sheds.
+- New residential and commercial projects.
+- Property opportunities across major Gujarat cities and localities.
+
+Primary user journeys:
+1. A buyer searches by city/locality, budget, property type and BHK, then compares suitable homes.
+2. A tenant finds rental properties and checks rent, deposit, furnishing and availability.
+3. A business user finds offices, shops, showrooms or commercial spaces.
+4. An industrial buyer/tenant finds factories, warehouses, sheds or industrial land using industrial-specific filters.
+5. A buyer explores projects, project configurations, amenities and supplied RERA information.
+6. A visitor saves favourites, compares properties and revisits recent searches.
+7. An owner or authorised representative submits an enquiry to sell, rent or lease a property. This phase does not publish listings.
+8. A visitor uses useful property calculators and locality information before making an enquiry.
+
+The interface must make property discovery feel fast, trustworthy, visual and information-rich. Search and property details are the core product — not decorative marketing content.
+
+PRODUCT PRINCIPLES:
+- Search-first, not brochure-first.
+- Useful information above the fold.
+- High-quality property imagery paired with scannable specifications.
+- Consistent behaviour across routes.
+- Gujarat and Indian real-estate terminology throughout.
+- No fake verification, statistics, customer reviews or availability claims.
+- Designed for desktop, tablet and mobile rather than simply shrinking a desktop layout.
+- Architecture that can later connect to APIs and a database without rebuilding the UI.
+
+======================================================================
+2. NON-NEGOTIABLE SCOPE — FRONTEND ONLY
+======================================================================
+
+This phase is a complete frontend prototype. Do NOT create or connect:
+- A backend server or custom API backend.
+- A database or hosted database.
+- Prisma, Drizzle, Supabase, Firebase, MongoDB, PostgreSQL or similar persistence infrastructure.
+- Authentication, login, registration, password reset or user accounts.
+- Admin, owner, broker, agent, dealer or builder dashboards.
+- Property moderation or listing publishing workflows.
+- A real property image-upload service.
+- Payment processing.
+- Email, SMS, WhatsApp messaging APIs or CRM integrations.
+- Server actions or API endpoints for enquiry submission.
+- Blog, news, insights, articles or editorial pages.
+
+Do not add /blog, /news, /insights, /login, /register, /dashboard or /admin pages. Do not add these as “coming soon” navigation items.
+
+FRONTEND DEMONSTRATION BEHAVIOUR:
+- Property inventory comes from local JSON/TypeScript fixture data.
+- Search, sorting and filtering run against that local dataset in the browser or through suitable local server-side data functions.
+- Favourites, comparison IDs, recently viewed property IDs, recent searches and saved search preferences may use browser LocalStorage.
+- Enquiry forms validate locally and show an honest confirmation such as “Your enquiry has been recorded in this demo.”
+- Never claim an email, call, SMS or WhatsApp message has been sent when no service is connected.
+- Do not silently store names, phone numbers, email addresses or enquiry messages in LocalStorage.
+- Keep enquiry submission behind a small replaceable frontend service/function so a real API can be connected later.
+- Call and WhatsApp actions must use one central site configuration. Only render them as active actions when a real configured number exists.
+- If a real business phone, email, address, office location or company registration has not been supplied, use clearly labelled configuration placeholders or omit the detail. Never invent business facts.
+
+DATA INTEGRITY:
+- Mark all sample inventory with `isDemoData: true` (or an equivalent field).
+- Add a discreet but clear demo inventory disclosure in suitable locations.
+- Do not fabricate real availability, sold/rented status, property transaction history, price appreciation, market statistics, testimonials, reviews, agent credentials, customer counts, awards, company history or experience.
+- Do not fabricate GujRERA numbers, title verification, NA approvals, BU permissions, approved plans or other legal claims.
+- Missing fields must be omitted or shown as “Not provided”, “Not available”, “Not independently verified” or “Not applicable”, as appropriate.
+- Clearly label any illustrative locality insights, charts, scores or resident feedback as sample/demo data. Prefer omitting a fake resident-review feature over making it look real.
+
+======================================================================
+3. DESIGN TARGET — MODERN 2026 INDIAN PROPERTY MARKETPLACE
+======================================================================
+
+The final website should feel comparable in usability and breadth to a leading Indian real-estate marketplace, with a distinct and more refined visual identity. It must not look like the previous boring/basic website.
+
+DESIGN CHARACTER:
+- Confident, premium, contemporary and credible.
+- Search-forward and information-rich, while retaining clear whitespace.
+- Strong editorial property photography.
+- Excellent typography and visible hierarchy.
+- Clean grid alignment and consistent component geometry.
+- Modern horizontal carousels and well-composed listing cards.
+- Purposeful hover, focus, selected, loading and pressed states.
+- Subtle borders and restrained shadows.
+- Noticeably polished mega menus, search filters, detail galleries and comparison tools.
+- Distinct visual treatments for residential, commercial, industrial and land discovery.
+- Not a luxury-villa-only website; regular apartments, resale homes, plots, shops, offices, warehouses and factories must all feel equally supported.
+
+AVOID:
+- Generic agency landing-page templates.
+- Generic SaaS dashboard layouts.
+- Huge empty hero areas that push search below the fold.
+- Overly rounded cards and pill-shaped controls everywhere.
+- Heavy shadows, glassmorphism, glowing borders and excessive gradients.
+- Decorative icon grids that do not help navigation.
+- Tiny metadata or cramped property cards.
+- Repeating the same property image across every listing.
+- Excessive animation, parallax or auto-playing content.
+- Randomly mixing too many accent colours.
+- Inconsistent page headers, card sizes, button shapes or spacing.
+
+SUGGESTED DESIGN SYSTEM:
+Use the existing brand logo and any genuine brand colours if available. If the project has no established palette, start from a clean premium marketplace palette:
+- Deep ink/navy for primary text and navigation.
+- Confident cobalt/blue for key actions and active search states.
+- White and cool/warm light-neutral surfaces.
+- Muted slate/grey for secondary text.
+- Soft blue or neutral-tinted backgrounds for selected panels.
+- Restrained green for success states and amber for warnings only.
+
+Example starting tokens (adjust to the brand if needed):
+- Primary ink: #142238.
+- Primary action: #246BFD.
+- Primary hover: #1857D6.
+- Page background: #F5F7FA.
+- Surface: #FFFFFF.
+- Subtle surface: #EEF2F7.
+- Body text: #263445.
+- Secondary text: #667386.
+- Border: #E1E7EF.
+- Success: accessible restrained green.
+- Warning: accessible muted amber.
+- Error: accessible red.
+
+TYPOGRAPHY:
+- Use one strong display/UI family such as Manrope or Plus Jakarta Sans and one readable body family such as Inter or DM Sans. One family may be sufficient.
+- Use tabular numerals for prices, area and financial outputs.
+- Headings should be confident and clean, not oversized for their own sake.
+- Property titles and important metrics should be easy to scan.
+- Do not use decorative serif fonts for the functional marketplace interface.
+
+LAYOUT:
+- Desktop content max-width around 1240–1360px, adjusted to the design.
+- Consistent 12-column or equivalent responsive grid.
+- Desktop uses purposeful multi-column sections and balanced information density.
+- Tablet reduces columns and moves filters into compact controls.
+- Mobile uses a single-column listing layout, full-width controls and intentional sheets/drawers.
+- Keep page section spacing consistent and avoid unnecessary nested cards.
+- Moderate radii, generally 8–16px depending on component.
+
+PHOTOGRAPHY:
+- Use high-quality, realistic, correctly cropped property imagery.
+- Use varied images for apartments, interiors, villas, plots, offices, retail shops, showrooms, factories and warehouses.
+- Prefer supplied/licensed images in /public/images or equivalent local asset folders.
+- If approved local assets are missing, source suitable images from permitted image libraries and store stable approved assets locally where practical.
+- Do not rely on random, unstable image-search URLs as production imagery.
+- Do not use watermarked images, unrelated stock photography, visible third-party logos or images with baked-in text.
+- Keep image URLs/assets in data records so they can be replaced easily.
+- Use descriptive alt text and fixed aspect ratios to prevent layout shifts.
+- Do not pretend an image is the exact property if the image is only an illustrative sample. Mark sample images/listings appropriately.
+
+======================================================================
+4. GUJARAT MARKET, USERS AND PROPERTY TAXONOMY
+======================================================================
+
+GEOGRAPHY:
+- State: Gujarat, India.
+- Support Gujarat-wide discovery from the beginning.
+- Vadodara is the initial seed market and should have the richest sample locality/property dataset, but do not build a Vadodara-only product.
+- Other supported cities should be data-driven and able to expand without editing individual components.
+
+Seed city examples:
+Ahmedabad, Vadodara, Surat, Rajkot, Gandhinagar, Anand, Nadiad, Bharuch, Ankleshwar, Vapi, Navsari, Jamnagar, Bhavnagar, Mehsana, Morbi, Junagadh, Porbandar, Palanpur, Godhra, Dahod and other relevant Gujarat cities.
+
+LOCATION HIERARCHY:
+Gujarat → District/City → Locality → Optional sub-locality/society/project/landmark.
+
+Seed Vadodara localities such as:
+Alkapuri, Akota, Karelibaug, Fatehgunj, Sayajigunj, Subhanpura, Gotri, Bhayli, Vasna-Bhayli, Sevasi, New Alkapuri, Vasna Road, Manjalpur, Atladara, Tarsali, Waghodia Road, Ajwa Road, Makarpura, Sama, Sama-Savli, Harni, New VIP Road and Chhani.
+
+Add sensible locality seed data for major cities as well. City/locality lists are search fixtures, not official municipal boundary data. Store them centrally in JSON. Support aliases and common spelling variations where useful.
+
+PROPERTY TRANSACTION INTENT — KEEP SEPARATE FROM CATEGORY:
+- Buy / For Sale.
+- Rent.
+- Lease.
+
+TOP-LEVEL PROPERTY CATEGORIES:
+A. Residential.
+B. Commercial.
+C. Industrial.
+D. Land / Plots, where useful as a dedicated discovery mode.
+
+RESIDENTIAL SUBTYPES:
+- Flat / Apartment.
+- Builder Floor.
+- 1 RK / Studio Apartment.
+- Independent House / Bungalow.
+- Villa.
+- Row House.
+- Duplex.
+- Penthouse.
+- Residential Plot.
+- Farmhouse, where appropriate.
+
+COMMERCIAL SUBTYPES:
+- Office Space.
+- Shop.
+- Showroom.
+- Commercial Building.
+- Commercial Plot.
+- Coworking Space only if the dataset supports it.
+
+INDUSTRIAL SUBTYPES:
+- Factory.
+- Warehouse.
+- Godown.
+- Industrial Shed.
+- Industrial Plot.
+- Industrial Building.
+
+LAND USE:
+Residential, commercial, industrial or agricultural, only where the supplied data supports the classification.
+
+LISTING STATUS:
+Available, Under Offer, Sold, Rented/Leased or Coming Soon may be represented in the data model. The initial prototype should primarily show available sample listings. Do not imply a sold/rented record is currently available.
+
+Keep these concepts distinct in code and UI:
+- Transaction intent.
+- Main category.
+- Property subtype.
+- Land use where relevant.
+- Listing/availability status.
+- Construction/possession status.
+
+======================================================================
+5. SITEMAP — BUILD THE COMPLETE PUBLIC WEBSITE
+======================================================================
+
+CORE DISCOVERY ROUTES:
+1. `/` — Homepage.
+2. `/properties` — Search results. Search state must be represented in URL query parameters.
+3. `/property/[slug]` — Individual property detail.
+4. `/buy` — Buy landing page with Buy preselected.
+5. `/rent` — Rent landing page with Rent preselected.
+6. `/commercial` — Commercial discovery landing page.
+7. `/industrial` — Industrial discovery landing page.
+8. `/sell` — Owner enquiry page for selling/renting/leasing; not a publishing form.
+
+PROJECT ROUTES:
+9. `/projects` — Project/new-launch directory.
+10. `/projects/[slug]` — Individual project detail.
+
+LOCATION ROUTES:
+11. `/locations` — Gujarat city discovery.
+12. `/locations/[city]` — City discovery page.
+13. `/locations/[city]/[locality]` — Locality discovery page when locality data exists.
+
+TOOLS AND SAVED ITEMS:
+14. `/tools` — Property tools hub.
+15. `/tools/emi-calculator` — EMI calculator.
+16. `/tools/affordability-calculator` — Home affordability calculator.
+17. `/tools/price-per-sqft` — Price per sq.ft. calculator.
+18. `/tools/area-converter` — Area converter.
+19. `/tools/rental-yield` — Rental yield calculator.
+20. `/tools/rent-vs-buy` — Rent vs Buy calculator.
+21. `/tools/purchase-cost` — Purchase cost estimator.
+22. `/favorites` — Locally saved favourite properties.
+23. `/compare` — Side-by-side property comparison.
+
+COMPANY AND SUPPORT:
+24. `/about` — About the company/platform using configurable, factual content.
+25. `/services` — Services and assistance.
+26. `/contact` — General contact/enquiry page.
+27. `/faq` — Categorised FAQ.
+28. `/agents` and `/agents/[slug]` — Optional public directory/profile only if meaningful, clearly labelled demo records exist. Do not invent a team.
+29. `/privacy-policy` — Editable draft requiring legal review.
+30. `/terms` — Editable draft requiring legal review.
+31. `/disclaimer` — Data and property-information disclaimer.
+
+Do not clutter the primary navigation with every route. Company, legal and support links belong in the footer or relevant secondary menus.
+
+Every route must render a finished page or a useful, intentional empty/not-found state. Do not leave blank placeholder pages for routes that appear in navigation.
+
+======================================================================
+6. HEADER, NAVIGATION AND 99ACRES-INSPIRED MEGA MENUS
+======================================================================
+
+This is a high-priority product feature. The header and mega menus must feel like a major property portal, not a simple row of basic links.
+
+DESKTOP HEADER:
+- Brand logo/wordmark on the left. Use the genuine existing logo if available.
+- Optional compact Gujarat/city selector.
+- Main navigation grouped by user journey.
+- Clear “Sell / Rent Property” or “List with Us” CTA that leads to the owner enquiry page. Do not suggest that a real listing can be published in this frontend-only phase.
+- Favourites shortcut with live local count.
+- Compare shortcut/count if useful.
+- Contact CTA only if a genuine contact number is configured.
+- Sticky header may be used, but keep it compact and avoid covering page content.
+
+Suggested navigation groups:
+- For Buyers.
+- For Tenants.
+- For Owners.
+- For Dealers & Builders / Partners.
+- Property Tools.
+- Sell / Rent Property CTA.
+
+MEGA MENU VISUAL STRUCTURE:
+Inspired by the supplied 99acres reference pattern, create a wide, refined panel aligned with the site container, with:
+1. Left column: major journey links and property categories.
+2. Middle column: popular cities, localities, property types and relevant shortcuts.
+3. Right column: a highlighted tool, guide or enquiry panel that changes with the active menu.
+4. Optional lower strip for genuine contact/help details only when configured.
+
+MEGA MENU BEHAVIOUR:
+- Open on hover and click on desktop.
+- A small hover delay may prevent accidental opening.
+- Click must work for touchpad, keyboard and accessibility users.
+- Close on Escape, outside click, focus leaving the menu when appropriate, or selecting another menu.
+- Use aria-expanded, aria-controls, clear accessible names and logical focus order.
+- Add a subtle backdrop/dimming overlay behind the open panel.
+- Animate opacity and a small vertical movement; do not push the page layout down or create a layout jump.
+- Keep the panel visually dense enough to be useful, without huge empty spaces.
+- Mobile uses a navigation sheet/drawer with accordions. Never rely on hover on touch devices.
+
+MENU CONTENT:
+A. FOR BUYERS
+Left links:
+- Buy a Home.
+- Buy an Apartment.
+- Buy an Independent House/Villa.
+- Buy Residential Land.
+- Buy Commercial Property.
+- Buy Industrial Property.
+- Buy Plots/Land.
+- New Launch Projects.
+- Ready-to-Move Properties.
+- Resale Properties.
+Middle content:
+- Popular Gujarat cities.
+- Popular localities in the selected city.
+- Search by property type.
+- Search by budget.
+- Recently explored locations if present.
+Right featured panel:
+- Home Loan EMI Calculator.
+- Property Comparison.
+- Locality Intelligence / Price Trends, only when clearly labelled if illustrative.
+
+B. FOR TENANTS
+Left links:
+- Rent a Home.
+- Rent an Apartment.
+- Rent an Independent House.
+- Furnished Properties.
+- Semi-furnished Properties.
+- Commercial Space for Rent.
+- Industrial Space/Warehouse for Lease.
+Middle content:
+- Gujarat rental cities.
+- Popular rental localities.
+- Available-from/availability discovery.
+- Furnishing-based discovery.
+Right featured panel:
+- Rental Budget Calculator.
+- Rent vs Buy Calculator.
+- Tenant Checklist/FAQ.
+
+C. FOR OWNERS
+Left links:
+- Sell Property.
+- Rent Out Property.
+- Residential Property Enquiry.
+- Commercial Property Enquiry.
+- Industrial Property Enquiry.
+Middle content:
+- How listing assistance works.
+- Information owners should prepare.
+- Cities covered.
+- Common owner questions.
+Right featured panel:
+- “Looking to sell or rent your property?”
+- A concise explanation that this phase collects an enquiry and does not publish a listing.
+- Link to `/sell`.
+
+D. FOR DEALERS / BUILDERS / PARTNERS
+Left links:
+- Agent/Dealer Enquiry.
+- Builder/Developer Enquiry.
+- Promote a Project Enquiry.
+- Commercial Inventory Enquiry.
+- Industrial Inventory Enquiry.
+Middle content:
+- Residential Projects.
+- Commercial Projects.
+- Gujarat cities covered.
+- Contact the business team.
+Right featured panel:
+- “Partner with us” / “Showcase a project” enquiry CTA.
+- No dealer dashboard, builder portal or login.
+
+E. PROPERTY TOOLS
+- EMI Calculator.
+- Affordability Calculator.
+- Price per sq.ft. Calculator.
+- Area Converter.
+- Rental Yield Calculator.
+- Rent vs Buy Calculator.
+- Purchase Cost Estimator.
+- Compare Properties.
+
+======================================================================
+7. HOMEPAGE — SEARCH-FIRST MARKETPLACE EXPERIENCE
+======================================================================
+
+The homepage must immediately communicate what the platform offers and provide a highly visible working property search. The search panel should be visible above the fold on common desktop and mobile viewports.
+
+A. HERO / TOP DISCOVERY AREA
+- High-quality architecture/property visual treatment. It may use a split layout, wide photo panel or restrained image collage.
+- Original headline about discovering property across Gujarat. Do not copy 99acres slogans.
+- Short supporting line mentioning buying, renting, projects, commercial and industrial options.
+- Avoid making the hero excessively tall.
+- Use strong text hierarchy and enough contrast.
+- Do not let decoration compete with the search module.
+
+B. MAIN SEARCH MODULE — CORE INTERACTION
+Build a large, polished tabbed property search panel inspired by the reference screenshot. It must be a real interactive search component.
+
+Suggested tabs:
+- Buy.
+- Rent.
+- New Projects.
+- Commercial.
+- Industrial.
+- Plots / Land.
+
+Tab behaviour:
+- Active tab is clearly highlighted/underlined.
+- Changing tabs updates search intent, category, property types, placeholders and relevant filters.
+- It must change the actual search state, not only the tab colour.
+- Keep transaction intent and property category separate internally.
+
+Main search row:
+- Property category/type selector (e.g. All Residential or All Commercial).
+- Search field that accepts city, locality, society/project, landmark or natural-language-like keywords.
+- Location autocomplete suggestions populated from local JSON.
+- Optional current-location control using browser Geolocation API. If permission is denied or unavailable, show a helpful fallback and do not crash.
+- Optional voice-search microphone only if browser Speech Recognition is genuinely supported. If unavailable, hide it or show a clearly disabled control. Never fake a working microphone.
+- Strong Search button.
+- Clear field states, keyboard navigation and suggestion selection.
+
+EXPANDABLE PROPERTY-TYPE SELECTOR:
+- Clicking the category selector opens a large, well-designed popover/panel.
+- Show property type checkboxes in a clean 2–3 column layout on desktop.
+- Offer Clear and Apply actions when appropriate.
+- Options adapt to Residential, Commercial, Industrial or Land mode.
+- Include a clear way to switch property category.
+- On mobile, open a scrollable bottom sheet or full-height sheet.
+- Selected values must affect the results.
+
+EXPANDABLE FILTER CHIPS / POPOVERS:
+Create compact, well-designed filter controls inspired by the reference:
+- Budget.
+- Bedroom/BHK (residential only).
+- Construction Status.
+- Posted By.
+- Property Type.
+- Area.
+- Furnishing.
+- Possession/Availability.
+- Amenities.
+- RERA/registration status where applicable and supplied.
+- Additional filters relevant to the selected category.
+
+POSTED BY FILTER:
+Support multi-select options:
+- Owner.
+- Builder.
+- Dealer / Agent.
+
+FILTER POPOVER RULES:
+- Each filter opens its own anchored popover or sheet.
+- Clicking outside closes it.
+- Escape closes it.
+- Clear resets only that filter.
+- Active selections are visible in the control.
+- Selected filter count is displayed where useful.
+- Apply/Reset behaviour is consistent.
+- Filters are category-aware; never show BHK for an industrial warehouse.
+- On mobile, filters open in a full-screen or bottom-sheet interface with Apply and Reset controls.
+
+SEARCH SUBMISSION:
+- Navigate to `/properties` with serialised URL query parameters.
+- Preserve intent, category, subtype, city, locality, budget, BHK and selected filters.
+- The results page must apply these criteria to the actual fixture dataset.
+- Reloading, bookmarking and sharing the URL must restore the search state.
+
+C. HOMEPAGE SECTIONS
+Use a considered marketplace sequence; do not make a long wall of identical cards or corporate marketing paragraphs.
+Recommended order:
+1. Recent Searches / Continue Browsing — only when history exists; otherwise show a restrained first-visit suggestion.
+2. Popular Cities Across Gujarat — scannable city tiles or a responsive carousel.
+3. Explore by Property Type — Residential, Commercial, Industrial, Plots/Land and Projects.
+4. Recommended Properties — only use a deterministic explainable selection rule; never label random data as AI recommendations.
+5. New Launch Projects — if project data exists.
+6. Properties for Sale.
+7. Properties for Rent.
+8. Commercial Property Opportunities.
+9. Industrial / Warehouse / Factory Opportunities.
+10. Browse by Budget — sensible INR ranges.
+11. Popular Localities — city-aware, not permanently Vadodara-only.
+12. Property Tools — calculators and compare access.
+13. Locality Intelligence — only with supplied or clearly labelled sample data.
+14. Trust / Why Use the Platform — factual principles, not fake statistics.
+15. Owner / Developer / Partner enquiry CTA.
+16. Footer with relevant route links, city links, contact and legal pages.
+
+Do not force all sections onto every screen. Use clear visual pacing, varied content layouts and concise section headings. Hide sections with no meaningful data rather than showing empty modules.
+
+D. CITY-AWARE LOCALITY CONTENT
+- When no city is selected, show a cross-Gujarat selection of cities.
+- When a city is selected, show localities from that city.
+- Do not show Vadodara localities for an Ahmedabad search.
+- Property counts must be calculated from local JSON and clearly described as sample/demo counts when applicable.
+
+======================================================================
+8. SEARCH RESULTS PAGE — REAL SEARCH ENGINE, NOT A DECORATIVE LIST
+======================================================================
+
+This is one of the most important pages. It must feel like a real marketplace search product.
+
+TOP AREA:
+- Breadcrumbs.
+- Compact editable search summary.
+- Intent/category/location context.
+- Dynamic heading generated from current filters (for example, “3 BHK apartments for sale in Ahmedabad”).
+- Result count calculated from filtered JSON data and marked as sample data if appropriate.
+- Sort control.
+- Grid/List/Map toggle only when each view is implemented and useful.
+- Active filter chips with individual remove actions.
+- Clear All action.
+
+DESKTOP LAYOUT:
+- Filter sidebar or well-designed horizontal filters, according to available width.
+- Results area with clear result count and sort.
+- Consistent card layout with good spacing and useful data density.
+- Optional map panel that can open without losing filters.
+
+MOBILE LAYOUT:
+- Compact search summary at top.
+- Easily reachable Filter and Sort controls.
+- Full-screen/bottom-sheet filter interface.
+- Single-column listing cards; do not squeeze a desktop sidebar into mobile.
+- Filter sheet shows selected filter count and Apply/Reset actions.
+
+FILTERS — COMMON:
+- Buy/Rent/Lease.
+- Residential/Commercial/Industrial/Land category.
+- City.
+- Locality.
+- Property subtype.
+- Min/max price.
+- Min/max area and area unit.
+- Availability/possession status.
+- Posted by Owner/Builder/Dealer.
+- Posted/updated date only when supported by data.
+- Parking where relevant.
+
+RESIDENTIAL FILTERS:
+- Apartment/Flat, Builder Floor, Independent House, Villa, Row House, Penthouse, Studio, Plot, Farmhouse, etc.
+- BHK.
+- Bathrooms.
+- Carpet/built-up/super built-up area where supplied.
+- Furnishing.
+- Ready to Move / Under Construction / New Booking / Resale.
+- Possession period.
+- Floor/total floors.
+- Parking.
+- Amenities.
+- Property age.
+- Vastu only when advertiser-provided; optional, never inferred.
+- GujRERA details where applicable and provided.
+
+COMMERCIAL FILTERS:
+- Office, shop, showroom, commercial building, commercial plot and other supported subtypes.
+- Sale/Rent/Lease.
+- Carpet/usable area.
+- Floor.
+- Frontage where provided.
+- Furnishing/fit-out.
+- Washrooms.
+- Parking.
+- Power backup.
+- Possession/availability.
+- Posted by.
+
+INDUSTRIAL FILTERS:
+- Factory, warehouse, godown, industrial shed, industrial plot, industrial building.
+- Sale/Lease.
+- Plot area and built-up/shed area.
+- Clear height.
+- Power capacity.
+- Water availability.
+- Road/truck access.
+- Loading/unloading access.
+- GIDC/Non-GIDC and industrial estate.
+- Land-use/NA status only when supplied.
+- Relevant permission fields only when supplied.
+
+LAND / PLOT FILTERS:
+- Residential/Commercial/Industrial/Agricultural land use where supplied.
+- Plot area and unit.
+- Price.
+- Facing/direction only if supplied.
+- Road width/frontage if supplied.
+- NA status and land use where supplied.
+- GIDC/industrial estate classification where relevant.
+
+FILTER LOGIC:
+- All visible filters must work against the JSON inventory; no visual-only filters.
+- Combine different filter groups with AND logic and multi-select values within a group with OR logic where appropriate.
+- Update the result count immediately or after applying staged mobile filters.
+- Update URL parameters when filters are applied.
+- Refresh restores exactly the same state.
+- Browser back/forward behaves sensibly.
+- Filter chips remove the correct filter.
+- Clear All resets all search filters while preserving relevant route context if needed.
+- Show a helpful empty state with actions to widen budget, remove filters or browse related categories.
+- Never show irrelevant filters for the selected category.
+
+SORT OPTIONS:
+- Recommended (deterministic and explainable; do not claim AI ranking).
+- Newest first, only when dates exist.
+- Price: Low to High.
+- Price: High to Low.
+- Area: Low to High.
+- Area: High to Low.
+
+PAGINATION:
+- Use pagination or Load More for local JSON results.
+- Keep state shareable in the URL where practical.
+- Do not render hundreds of cards at once.
+
+MAP VIEW:
+- Implement only if location coordinates are available and can be shown honestly.
+- Use exact property pins only if those coordinates are genuinely provided and safe to publish.
+- Approximate locality/city markers must be labelled approximate.
+- Do not invent precise map pins, commute times or nearby distances.
+- If map provider/key is unavailable, provide a useful map fallback or hide the map toggle rather than presenting a broken map.
+
+PROPERTY RESULT CARD — COMMON STRUCTURE:
+- High-quality cover photo with consistent aspect ratio.
+- Photo count/gallery indicator only if multiple media items exist.
+- Accurate status badge where data supports it.
+- Favourite control.
+- Compare control.
+- Property title.
+- Locality and city.
+- Asking price in INR lakh/crore or monthly rent.
+- Primary category-specific specifications.
+- Correct area value and area type.
+- Posted-by type if supplied.
+- Listed/updated date only if supplied.
+- View Details action or clearly clickable card.
+
+RESIDENTIAL CARD EXAMPLE:
+“3 BHK Apartment” / “Gotri, Vadodara” / “₹95 Lakh” / “1,100 sq.ft. carpet area” / “3 Bed · 3 Bath · 1 Parking”.
+
+COMMERCIAL CARD EXAMPLE:
+“Office Space” / “Alkapuri, Vadodara” / “₹85,000/month” / “1,250 sq.ft. usable area” / “2nd Floor · Furnished”.
+
+INDUSTRIAL CARD EXAMPLE:
+“Industrial Shed” / “Makarpura GIDC, Vadodara” / “₹2.4 Crore” / “8,000 sq.ft. built-up area” / Power capacity only if supplied.
+
+Do not display BHK on commercial/industrial cards. Do not show residential-only details on industrial listings. Every card must be data-driven.
+
+======================================================================
+9. PROPERTY DETAIL PAGE — A COMPLETE PROPERTY DOSSIER
+======================================================================
+
+The property detail page is a primary conversion page. It must be substantially richer than a title, one image, a short paragraph and a contact form. Design it as a clear, visual property dossier.
+
+DESKTOP STRUCTURE:
+- Breadcrumbs.
+- Property title and location.
+- Listing status/type labels where supported.
+- Main price and useful price-per-area information.
+- Large interactive media gallery.
+- Summary specifications.
+- Long-page section navigation/anchors.
+- Main property information column plus sticky enquiry panel.
+- Similar property rails and related content lower on the page.
+
+MOBILE STRUCTURE:
+- Full-width gallery.
+- Clear title, locality, price and key specs.
+- Horizontal section navigation if needed.
+- Compact enquiry actions.
+- Sticky bottom Call / WhatsApp / Enquire bar only if genuine contact details are configured; otherwise Enquire may open a local demo form.
+- Add bottom content padding so fixed controls never cover the page.
+
+A. PROPERTY HEADER:
+- Breadcrumb: Home → Buy/Rent/Lease → Category → City → Locality → Property.
+- Property title and subtype.
+- City/locality and address granularity available.
+- Listing ID only if present in data.
+- Posted/updated date only if provided.
+- Status such as Ready to Move, Resale, Under Construction or Available for Rent only when supplied.
+- Verification indicators must reflect actual data. Do not call a listing verified just because it exists.
+
+B. INTERACTIVE MEDIA GALLERY:
+- Large main image and refined supporting-image collage on desktop.
+- Consistent photo layout and crop.
+- “View all photos” or gallery count.
+- Full-screen lightbox/dialog.
+- Previous/next controls.
+- Keyboard arrow navigation and Escape close.
+- Mobile swipe gestures.
+- Image counter such as “1 of 12 photos”.
+- Media tabs for Photos, Videos, Floor Plans or 3D only when the corresponding media exists.
+- Video player only for a valid supplied video asset/URL.
+- Floor plan carousel only when floor plan data exists.
+- Hide unavailable media tabs; never create fake controls.
+
+C. PRICE AND KEY SPECS:
+Display the data relevant to the category:
+- Asking price in Indian lakh/crore format.
+- Exact INR value in details where useful.
+- Negotiable or Price on Request where specified.
+- Price per sq.ft. only when price and a clearly identified area basis exist.
+- BHK, bathrooms, balconies for residential.
+- Carpet, built-up, super built-up and plot area as separate fields.
+- Floor/total floors.
+- Furnishing.
+- Parking.
+- Possession/construction status.
+- Commercial usable area, floor, frontage, fit-out, washrooms, parking and utilities where supplied.
+- Industrial plot/shed area, clear height, power, water, truck/loading access and estate details where supplied.
+
+Use compact spec tiles, not huge cards for every small data point.
+
+D. ENQUIRY / CONTACT PANEL:
+- Desktop sticky panel within sensible boundaries.
+- Advertiser type (Owner/Agent/Builder/Developer) where supplied.
+- Contact name/company only if supplied.
+- Call/WhatsApp buttons only with configured genuine contact details.
+- Enquiry form or Request Callback action.
+- Clear demo confirmation after local form submission.
+- Do not invent agent photo, business name, number, rating, experience or verification badge.
+
+E. PROPERTY OVERVIEW:
+- “About this property” heading.
+- Seller/advertiser supplied description.
+- Readable paragraphs and optional expand/collapse.
+- Highlight key points only when supported by the listing.
+- No lorem ipsum, no repetitive filler and no exaggerated marketing claims.
+
+F. SPECIFICATIONS:
+Use structured groups or accordions, showing only populated fields.
+Residential groups may include:
+- Property basics: type, BHK, bathrooms, balconies, floor, total floors.
+- Area details: carpet, built-up, super built-up and plot area.
+- Interior: furnishing, flooring, kitchen, wardrobes, AC if supplied.
+- Building: age, construction status, possession, lift, power backup.
+- Parking: type and count.
+- Costs: maintenance, deposit and other charges if supplied.
+Commercial groups may include:
+- Type/use, usable/carpet/built-up area, floor, frontage, fit-out, washrooms, parking, utilities and lease terms.
+Industrial groups may include:
+- Land/plot, built-up/shed area, clear height, floor loading if supplied, power, water/drainage, road access, truck movement, loading facilities, GIDC estate and land-use/permission fields.
+
+G. AMENITIES:
+- Group by Inside Property, Building/Society, Security, Recreation, Utilities, Accessibility and Parking as appropriate.
+- Use consistent icons and concise labels.
+- Show “View all” only for long lists.
+- Only show amenities present in the listing/project data.
+
+H. FLOOR PLANS:
+- Dedicated horizontal carousel if floor plans exist.
+- Show layout/BHK, area and image based on the data.
+- Open a larger image viewer on click.
+- Hide the section if no floor plans exist.
+
+I. PROJECT / SOCIETY INFORMATION:
+If linked to a project/society, show:
+- Project name and link to project detail.
+- Developer/promoter only if supplied.
+- Project location and type.
+- Project status/possession when supplied.
+- Total towers/units only if provided.
+- Project amenities and RERA information only if supplied.
+- Associated properties/units using projectId relationships.
+
+J. LOCATION AND MAP:
+- Show locality, city, landmark or address at the granularity available and approved for public display.
+- Map marker only when coordinates are supplied and appropriate to disclose.
+- Nearby facilities and distances only when supplied or obtained from a real, configured source.
+- Never invent “5 minutes away” claims.
+- Provide an external map search link using safe supplied location text when coordinates are not available.
+- Do not expose a private exact residential address.
+
+K. LOCALITY INTELLIGENCE:
+Where the dataset contains it, show:
+- Locality overview.
+- Price range/asking price signals.
+- Connectivity and transport information.
+- Nearby schools, hospitals, markets and business areas.
+- Positive points and considerations.
+- Lifestyle/facility indicators.
+- Similar localities.
+- Resident feedback only when genuinely sourced; otherwise omit or label the entire module as illustrative sample data.
+- Sample ratings, scores or comments must never look like genuine public reviews.
+
+L. PRICE TRENDS / MARKET CHARTS:
+- Add clear chart modules only if there is a coherent dataset.
+- Possible data: average asking-price trends, locality comparison, indicative price ranges by BHK/type, rental trends.
+- Clearly label any local fixture as “Illustrative demo data — not live market information”.
+- Include legend, units, timeframe and clear axis labels.
+- Do not imply forecast certainty, investment returns or verified transaction data.
+- Never fabricate market charts to fill space.
+
+M. PROPERTY FINANCE / PURCHASE COST:
+- Include the EMI calculator on sale listings or link to the tool page.
+- Inputs: property price, down payment amount/percentage, interest rate, loan tenure.
+- Outputs: estimated loan amount, monthly EMI, total interest and total repayment.
+- Use standard reducing-balance EMI calculation and handle zero-interest/invalid inputs.
+- Optional principal/interest visual breakdown.
+- Label all results as illustrative estimates, not lender quotations or loan approvals.
+- Add purchase cost estimator with editable stamp-duty/registration assumptions and other user-entered costs. Never present sample charges as guaranteed current Gujarat rates.
+
+N. SIMILAR PROPERTIES — REQUIRED:
+Create a polished horizontal carousel using a transparent, deterministic matching rule. Prioritise:
+1. Same city/locality.
+2. Same category and transaction intent.
+3. Similar BHK or subtype.
+4. Similar price range.
+5. Similar area.
+Do not call these AI recommendations. Do not show unrelated random items.
+
+O. ADDITIONAL RELEVANT CAROUSELS:
+Where the data supports them, show one or more carefully chosen modules:
+- More properties in this locality.
+- Similar homes in this city.
+- More properties from the same owner/agent only if linked in the data.
+- Related projects.
+- Recently viewed properties.
+- Comparable localities.
+- Listings matching the user's current search.
+
+Do not stack every possible carousel together. Give each a reason, short subtitle and clear hierarchy.
+
+======================================================================
+10. BUY, RENT, COMMERCIAL AND INDUSTRIAL LANDING PAGES
+======================================================================
+
+BUY PAGE `/buy`:
+- Buying-focused hero and search with Buy preselected.
+- Entry points for Residential, Commercial, Industrial and Land.
+- Popular Gujarat cities/localities.
+- Featured sale properties.
+- New projects if available.
+- Simple buying journey: discover → shortlist → compare → enquire → arrange a visit.
+- Documentation awareness/FAQ CTA.
+- No guaranteed returns, legal verification or financing promises.
+
+RENT PAGE `/rent`:
+- Rental-focused hero and search with Rent preselected.
+- Residential rentals plus commercial rent/industrial lease discovery.
+- Popular rental localities.
+- Featured rental properties.
+- Show monthly rent, deposit, maintenance, furnishing, available-from date and lease duration only when supplied.
+- No discriminatory tenant filters or unsupported tenant screening claims.
+
+COMMERCIAL PAGE `/commercial`:
+- Visually distinct office/retail/commercial hero.
+- Buy/Rent/Lease selector.
+- Office, shop, showroom, commercial building and plot tiles.
+- Search by city/locality and property subtype.
+- Featured commercial property cards.
+- Business district/location discovery from local data.
+- Show useful commercial attributes such as usable area, floor, frontage, fit-out, washrooms, parking, backup and maintenance when supplied.
+
+INDUSTRIAL PAGE `/industrial`:
+- Distinct industrial/warehouse/factory visual identity. Do not reuse the residential page layout with a different heading.
+- Buy/Lease selector.
+- Factory, warehouse, godown, shed and industrial plot discovery.
+- Search by city, GIDC and industrial estate.
+- Industrial-specific filters.
+- Featured industrial listings.
+- Gujarat industrial location discovery.
+- Show plot/built-up area, clear height, power capacity, water, road/truck access, loading facilities, GIDC/Non-GIDC and permissions only when supplied.
+- Do not imply that GIDC location guarantees operational permissions or clearances.
+
+======================================================================
+11. PROJECT / NEW-LAUNCH DISCOVERY
+======================================================================
+
+PROJECT DIRECTORY `/projects`:
+- Search/filter by Gujarat city, locality, project type and residential/commercial category.
+- Developer filter only if developer data exists.
+- Price range/configuration/possession/construction status/RERA filters only when supported.
+- Project cards should show image, project name, locality, developer if supplied, category, configuration, possession/status and indicative price only if supplied.
+- Clearly distinguish projects from individual properties/units.
+
+PROJECT DETAIL `/projects/[slug]`:
+- Large gallery/hero.
+- Project name, location and category.
+- Developer/promoter only if supplied.
+- Project overview.
+- Configurations/unit types and price table only where data exists.
+- Site/master plan and floor plans only if supplied.
+- Amenities/facilities.
+- Construction/possession details only when supplied.
+- GujRERA details only when supplied and applicable.
+- Location/map and nearby points only where grounded.
+- Associated individual properties/units linked by projectId.
+- Similar projects carousel if data exists.
+- Enquiry CTA with local validation and honest demo success.
+
+Never invent a developer, RERA number, project milestone, possession date, unit availability or price range.
+
+======================================================================
+12. CITY AND LOCALITY DISCOVERY
+======================================================================
+
+LOCATIONS DIRECTORY `/locations`:
+- Heading about exploring properties across Gujarat.
+- City search.
+- City cards with image or well-designed text/shape treatment.
+- Vadodara may be highlighted as the first/seed market, but other cities must be visible.
+- Counts must be derived from the local sample dataset and labelled as sample/demo if shown.
+
+CITY PAGE `/locations/[city]`:
+- City heading and short factual intro.
+- Search preconfigured for the city.
+- Popular localities from location JSON.
+- Featured inventory for that city.
+- Categories available in the dataset.
+- Relevant FAQ.
+- Other Gujarat cities.
+- City price range/chart only if the data exists and is appropriately labelled.
+
+LOCALITY PAGE `/locations/[city]/[locality]`:
+- City/locality breadcrumbs.
+- Locality heading and short supplied description.
+- Search preconfigured for the locality.
+- Property type categories present in the data.
+- Property cards for that locality.
+- Nearby localities based on location relationships, not invented distance claims.
+- Locality insight/price information only when supplied or clearly labelled illustrative.
+
+All city/locality pages must be data-driven. Do not duplicate a Vadodara page and replace only the city heading. If a city has no sample listings, show a polished empty state and a way to browse other cities or submit an enquiry.
+
+======================================================================
+13. SELLER, OWNER, AGENT, DEVELOPER AND CONTACT ENQUIRIES
+======================================================================
+
+SELL / OWNER PAGE `/sell`:
+This is an enquiry page only. It is not a property publishing workflow.
+
+Include:
+- Clear headline and short explanation.
+- Three-step explanation of how the enquiry will be handled, without making unsupported service promises.
+- Intent: Sell / Rent Out / Lease.
+- Category: Residential / Commercial / Industrial / Land.
+- Property subtype.
+- City/locality.
+- Approximate price/rent expectation (optional).
+- Contact name.
+- Indian mobile number.
+- Email optional.
+- Short message.
+- Consent checkbox and privacy link.
+- Client-side validation and accessible errors.
+- Honest demo success state.
+
+Do not request Aadhaar, PAN, bank details, passwords, document uploads or unnecessary sensitive information.
+
+AGENT / DEALER / BUILDER / PARTNER ENQUIRY:
+- Public enquiry form with name, business type, city, mobile, optional email and message.
+- No login, dashboard, account creation or publishing portal.
+- Keep this route out of primary navigation if the business does not want partner recruitment prominently shown.
+
+CONTACT PAGE:
+- Contact form.
+- Phone, WhatsApp and email only from central configuration and only when genuine values exist.
+- Office address, map and hours only when supplied.
+- No fabricated contact details.
+
+ABOUT / SERVICES:
+- Use configurable factual content.
+- Do not invent founding year, staff, credentials, client count, transaction count, years of experience or awards.
+- Team section only with approved real team data.
+- Explain platform services without promising legal/financial advice or services that are not actually offered.
+
+FAQ:
+Use categorised accordions for:
+- Buying property.
+- Renting/leasing.
+- Property measurements.
+- Gujarat property documents.
+- GujRERA basics.
+- Enquiries and property visits.
+- Website/demo-data limitations.
+Legal content should be general information, not personalised legal advice.
+
+LEGAL PAGES:
+Create readable Privacy Policy, Terms and Disclaimer pages using clearly marked editable draft content. Add a developer note that final content requires business/legal review before public launch. The disclaimer must explain that sample listings are illustrative, property details may be advertiser-provided, availability/prices can change and buyers/tenants should independently verify facts and documents.
+
+======================================================================
+14. PROPERTY TOOLS — ACTUALLY FUNCTIONAL, NOT DECORATIVE
+======================================================================
+
+Create a polished Property Tools hub and dedicated routes or reusable tool panels. Tools must be accessible from the header mega menu, homepage, relevant property details and `/tools`.
+
+1. HOME LOAN EMI CALCULATOR
+Inputs:
+- Property value / loan principal.
+- Down payment amount or percentage.
+- Interest rate per annum.
+- Loan tenure in years.
+Outputs:
+- Estimated loan amount.
+- Monthly EMI.
+- Total principal.
+- Total interest.
+- Total repayment.
+- Optional principal-vs-interest visual breakdown.
+Use the standard reducing-balance EMI formula. Handle zero interest, empty, zero and negative values. Recalculate as values change. Label results as estimates, not bank offers or loan approval.
+
+2. HOME AFFORDABILITY CALCULATOR
+Inputs:
+- Monthly/annual household income.
+- Existing monthly debt obligations.
+- Down payment.
+- Interest rate and tenure assumptions.
+Outputs:
+- Indicative affordable EMI.
+- Estimated loan size.
+- Estimated property budget.
+Explain the affordability ratio/assumption. Do not claim loan eligibility or approval.
+
+3. PRICE PER SQ.FT. CALCULATOR
+Inputs:
+- Property price.
+- Area value.
+- Area type/basis selector.
+Outputs:
+- Price per sq.ft. when a valid conversion/basis is provided.
+Do not silently treat carpet, built-up, super built-up and plot area as interchangeable.
+
+4. AREA CONVERTER
+Support:
+- Sq.ft.
+- Sq.yd.
+- Sq.m.
+- Acre.
+- Guntha.
+- Bigha/Vigha only through a configurable region-specific conversion and a visible warning that definitions vary locally.
+Do not assume a universal Gujarat Bigha/Vigha conversion.
+
+5. RENTAL YIELD CALCULATOR
+Inputs:
+- Purchase price.
+- Monthly rent.
+- Optional annual expenses.
+Outputs:
+- Annual gross rent.
+- Gross yield percentage.
+- Net yield percentage where expense data exists.
+Explain the formulas and assumptions. Do not present yield as guaranteed investment return.
+
+6. RENT VS BUY CALCULATOR
+Inputs:
+- Monthly rent.
+- Property price.
+- Down payment.
+- Loan interest/tenure.
+- Maintenance and ownership cost assumptions.
+- Expected rent increase/other assumptions only if clearly editable.
+Outputs:
+- Transparent illustrative comparison across a selected period.
+- Cost assumptions and breakdown.
+Do not present the result as personalised financial advice or a guaranteed outcome.
+
+7. PURCHASE COST ESTIMATOR
+Inputs:
+- Property value.
+- Editable stamp-duty assumption.
+- Editable registration charge assumption.
+- Other user-entered costs.
+Outputs:
+- Estimated additional costs.
+- Estimated total upfront amount.
+Do not hardcode or claim current legal rates as guaranteed. Keep example rates in a clearly labelled configuration object and instruct users to confirm current applicable charges with the relevant authority/professional.
+
+8. PROPERTY COMPARISON
+- Allow adding/removing listings from cards and detail pages.
+- Start with a limit of 3 properties; a maximum of 4 is acceptable if the layout remains readable.
+- Persist IDs in LocalStorage.
+- Side-by-side comparison table must adapt to the category.
+Residential fields may include price, locality, BHK, bathrooms, carpet area, floor, furnishing, parking, possession and amenities.
+Commercial fields may include price/rent, location, usable area, floor, frontage, fit-out, washrooms, parking and utilities.
+Industrial fields may include price/lease, location/estate, plot/built-up area, clear height, power, water and truck/loading access.
+Show “Not provided” for missing information. Do not compare irrelevant fields.
+
+9. FAVOURITES / SHORTLIST
+- Favourite control on cards and detail pages.
+- Persist property IDs in LocalStorage.
+- Favourites page with empty state and remove/clear actions.
+- Explain that favourites are saved only in this browser/device and are not linked to an account.
+
+10. RECENTLY VIEWED / RECENT SEARCHES
+- Store property IDs and search objects locally.
+- Show a compact homepage rail when non-empty.
+- Provide clear/remove actions where appropriate.
+- Do not imply cross-device sync or push/email alerts.
+
+All tools should reuse shared calculation and INR/area formatting utilities. Do not duplicate calculation formulas across multiple components.
+
+======================================================================
+15. DATA ARCHITECTURE AND LOCAL JSON FIXTURES
+======================================================================
+
+Use structured local JSON/TypeScript data as the inventory source. Do not hardcode property objects into UI components. Use TypeScript interfaces and a repository/data-access layer.
+
+SUGGESTED DATA FILES:
+- `properties.json`
+- `projects.json`
+- `locations.json` or `cities.json` + `localities.json`
+- `agents.json` only if meaningful public profile data exists
+- `amenities.json`
+- `locality-insights.json` only if clearly illustrative/sourced
+- `price-trends.json` only if clearly illustrative/sourced
+- `faq.json`
+- `site-config.json` / `configuration.json`
+
+PROPERTY RECORD CONCEPTUAL FIELDS:
+- id
+- slug
+- title
+- intent: buy | rent | lease
+- category: residential | commercial | industrial | land
+- propertyType/subtype
+- listingStatus
+- city
+- district (optional)
+- locality
+- subLocality/society/project/landmark (optional)
+- addressDisplay (privacy-safe)
+- coordinates (optional; only if genuinely available and safe to publish)
+- price: amount, currency, negotiable, priceOnRequest, rent frequency where relevant
+- rental: monthlyRent, securityDeposit, maintenance, availableFrom, leaseTerms where supplied
+- area: carpet, builtUp, superBuiltUp, plotArea, unit and area basis as distinct fields
+- specifications: category-specific object
+- amenities
+- furnishing
+- constructionStatus
+- possessionStatus/date
+- floor/totalFloors
+- parking
+- postedByType: owner | builder | dealer | agent where supplied
+- advertiser/agent reference, optional
+- legalDocuments and RERA fields, optional
+- industrialAttributes, optional
+- media.gallery
+- media.videos
+- media.floorPlans
+- projectId, optional
+- createdAt/updatedAt only when known
+- isDemoData
+
+PROJECT RECORD:
+- id, slug, name, type/category, city/locality, overview.
+- Developer/promoter only if supplied.
+- Project status/possession only if supplied.
+- Configurations and price range only if supplied.
+- Amenities and gallery.
+- RERA fields only if supplied.
+- Associated property IDs or property.projectId.
+- isDemoData.
+
+LOCATION RECORD:
+- id, state, city/district, slug.
+- Locality names and aliases.
+- Optional descriptions.
+- Optional approximate coordinates/centre only when known.
+- Related localities only when meaningful.
+
+AGENT RECORD (OPTIONAL):
+- id, slug, name, role, photo, description, specialization, cities/localities, languages, associated properties and genuine supplied credentials only.
+- No invented ratings, reviews or experience.
+
+SEED DATA VOLUME:
+Create enough varied sample records to demonstrate filtering, sorting, comparison and similar-property matching:
+- Approximately 15–20 residential properties (mix of apartment, independent house, villa, row house, plot; both buy and rent).
+- Approximately 8–10 commercial properties (office, shop, showroom, commercial building; buy/rent/lease mix).
+- Approximately 6–8 industrial properties (factory, warehouse, godown, shed and industrial plot; buy/lease mix).
+- Approximately 5–8 land/plot records if modelled separately.
+- Approximately 4–6 coherent projects if project data is part of the demo.
+- At least 8–12 Gujarat cities in the location selector, with Vadodara the most fully seeded city.
+
+Data must be coherent, varied and internally consistent. Do not create many records that differ only by title. Include enough records for meaningful filter states. Every sample record must set `isDemoData: true`.
+
+REPOSITORY LAYER:
+Create typed functions such as:
+- getAllProperties()
+- getPropertyBySlug(slug)
+- getPropertiesByIds(ids)
+- getProjects()
+- getProjectBySlug(slug)
+- getLocations()
+- searchProperties(filters)
+- getSimilarProperties(property, limit)
+- getPropertiesByProject(projectId)
+- getCityBySlug(slug)
+- getLocalitiesByCity(citySlug)
+
+Components should use repositories/selectors rather than importing and filtering raw JSON independently across the codebase. This makes later API integration straightforward.
+
+SEARCH IMPLEMENTATION:
+- Parse URLSearchParams into a typed filter object.
+- Normalize city/locality slugs and aliases.
+- Filter deterministically.
+- Combine filter groups correctly (AND across groups; OR within multi-select values where appropriate).
+- Handle optional/missing fields without runtime errors.
+- Sort deterministically.
+- Keep pagination/Load More state consistent.
+- Update URL when filters are applied.
+- Derive initial UI state from URL on page load.
+- Ensure a search query changes the actual property results, not only the page heading.
+
+======================================================================
+16. FRONTEND STATE, STORAGE AND INTERACTION RULES
+======================================================================
+
+Use URL query parameters as the source of truth for shareable search state. Use LocalStorage only for non-sensitive preference state.
+
+LOCALSTORAGE MAY STORE:
+- Favourite property IDs.
+- Compare property IDs.
+- Recently viewed property IDs.
+- Recent search objects.
+- Last selected city/last-used filters if useful.
+
+LOCALSTORAGE MUST NOT STORE:
+- Enquiry names, mobile numbers, email addresses or private messages.
+- Passwords, identity documents, payment or other sensitive personal data.
+
+IMPLEMENTATION REQUIREMENTS:
+- Central reusable storage helpers/hooks.
+- Version storage keys when the data structure may change.
+- Guard browser-only APIs.
+- Avoid Next.js server/client hydration mismatches.
+- Render safe initial state and hydrate saved preferences after mount where required.
+- Handle invalid/malformed/outdated stored values gracefully.
+- Provide clear remove/reset actions and empty states.
+
+REQUIRED FUNCTIONAL INTERACTIONS:
+1. All navigation routes work.
+2. Desktop mega menus open, close and support keyboard interaction.
+3. Mobile navigation drawer/accordion opens and closes correctly.
+4. Search tabs switch actual search state.
+5. Location autocomplete selects city/locality values.
+6. Current-location control handles permission/unavailable states.
+7. Voice input only appears when genuinely supported.
+8. Property type selector opens and selections are applied.
+9. Each filter popover/sheet opens, closes, clears and applies.
+10. Search navigates with URL parameters.
+11. Filters truly filter JSON data.
+12. Active filter chips remove only the selected filter.
+13. Clear All works.
+14. Sorting works.
+15. Pagination/Load More works.
+16. Property cards navigate to the correct slug.
+17. Favourite toggles and persists.
+18. Compare selection toggles and persists.
+19. Gallery/lightbox works with mouse, touch and keyboard.
+20. EMI and other calculators recalculate correctly.
+21. Enquiry forms validate and show honest local success/failure states.
+22. Share uses Web Share API where available and falls back to copying the URL with feedback.
+23. External map link uses supplied location data only.
+24. Recently viewed and recent searches update correctly.
+25. No button should look clickable if it has no real action.
+
+======================================================================
+17. GSAP ANIMATIONS AND MICRO-INTERACTIONS
+======================================================================
+
+Use tasteful, professional animation to make the product feel modern and premium. The website must not feel static or lifeless, but animation must never interfere with search, reading, navigation or performance.
+
+Preferred tooling:
+- GSAP 3.
+- ScrollTrigger for suitable scroll-based reveals.
+- @gsap/react or a safe React integration if compatible with the installed framework.
+- Use a client-only animation module/hook.
+- Register plugins once.
+- Use context/useGSAP or an equivalent cleanup method so animations are reverted on unmount.
+- If GSAP is unavailable or fails, all functionality must still work.
+
+ANIMATION SPECIFICATION:
+1. Header: subtle sticky/header state transition.
+2. Mega menu: smooth opacity and short vertical movement; backdrop fades in.
+3. Hero: restrained headline stagger and image clip/scale reveal on first load.
+4. Search panel: subtle entrance and controlled expansion/collapse of property-type and filter panels.
+5. Location suggestions: quick fade/slide with no large movement.
+6. Filter popovers: short fade/scale or vertical transition.
+7. Homepage section reveals: subtle fade-up once when entering the viewport.
+8. Property cards: slight first-view stagger or image hover zoom; do not repeatedly flash on every scroll.
+9. Carousel controls: smooth scroll movement; do not animate the rail in a way that fights touch dragging.
+10. Property gallery: refined lightbox open/close and image navigation transitions.
+11. Compare tray: add/remove transition.
+12. Calculator results: gentle number update if it remains readable and does not cause layout shift.
+13. Enquiry form: clear success-state transition.
+14. Mobile sheets/drawers: smooth and controlled open/close.
+
+MOTION RULES:
+- Most UI transitions should be about 180–450ms.
+- Use natural easing, never cartoon bounce.
+- Do not animate every word, icon or card independently.
+- No excessive parallax behind forms/search.
+- No continuous floating decoration.
+- No forced autoplay for carousels.
+- Avoid layout shift and delayed appearance of essential controls.
+- Respect `prefers-reduced-motion`; disable nonessential entrance and scroll motion when requested.
+- Ensure focus states, menus and dialogs remain accessible during motion.
+- Clean up timelines and ScrollTrigger instances on unmount.
+
+======================================================================
+18. CAROUSEL AND GALLERY IMPLEMENTATION
+======================================================================
+
+Use a suitable existing carousel library if already installed. Otherwise choose one lightweight, accessible solution such as Embla or Swiper. Do not install multiple carousel engines.
+
+Useful carousel locations:
+- Popular cities.
+- Popular localities.
+- Recommended properties.
+- Properties for sale.
+- Properties for rent.
+- Commercial properties.
+- Industrial properties.
+- New launch projects.
+- Similar properties.
+- More properties in this locality.
+- Similar localities.
+- Recently viewed properties.
+- Floor plans.
+
+Each carousel must have:
+- Clear title and optional concise subtitle.
+- Responsive card widths.
+- Previous/next controls on desktop where useful.
+- Touch drag/swipe support.
+- Keyboard-accessible controls.
+- Correct disabled states at the ends where applicable.
+- No broken clipping or horizontal page overflow.
+- No autoplay by default.
+- Useful empty state or hidden section when no data exists.
+
+Property gallery requirements are more advanced than a carousel: implement a proper lightbox/dialog with image counter, previous/next, keyboard navigation, Escape close and mobile swipe support.
+
+======================================================================
+19. INDIA / GUJARAT-SPECIFIC FORMATTING AND DOCUMENTATION
+======================================================================
+
+CURRENCY:
+- Use INR and Indian number grouping.
+- Examples: ₹15,00,000 → ₹15 Lakh; ₹75,00,000 → ₹75 Lakh; ₹1,00,00,000 → ₹1 Crore; ₹1,25,00,000 → ₹1.25 Crore; ₹2,50,00,000 → ₹2.5 Crore.
+- Cards may use ₹95 Lakh or ₹1.25 Cr.
+- Details may also show exact ₹1,25,00,000.
+- Rental price should read ₹35,000/month or ₹35,000 per month.
+- Support Price on Request and Negotiable as separate states.
+- Keep asking price distinct from taxes and other charges.
+- Use Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }) where appropriate plus one reusable lakh/crore short-format helper.
+
+AREA UNITS:
+- sq.ft.
+- sq.yd.
+- sq.m.
+- acre.
+- guntha.
+- bigha/vigha only with configurable region-specific conversion where the basis is known.
+
+Do not assume a universal Gujarat bigha conversion. Preserve the source-provided unit and distinguish:
+- Carpet area.
+- Built-up area.
+- Super built-up area.
+- Plot area.
+A generic area value without a known basis must be labelled “Area”, not silently converted into a more specific type.
+
+INDIAN RESIDENTIAL FIELDS:
+- BHK.
+- Bathrooms.
+- Balconies.
+- Floor/total floors.
+- Furnishing.
+- Parking.
+- Possession status/date.
+- Property age.
+- Maintenance where supplied.
+- Society/project name.
+- Facing/Vastu only where supplied.
+
+RENTAL FIELDS:
+- Monthly rent.
+- Security deposit.
+- Maintenance.
+- Available-from date.
+- Furnishing.
+- Lease duration/lock-in only if supplied.
+
+GUJARAT DOCUMENTATION FIELDS:
+Support relevant, separate fields for:
+- GujRERA registration number/status and official reference where applicable and supplied.
+- NA permission status.
+- 7/12 record availability.
+- 8A record availability.
+- Property Card availability.
+- Approved plan availability.
+- Building Use (BU) permission information.
+- Land-use/zoning information.
+- Title/document information status.
+- Verification source and date only if an actual check occurred.
+
+Use careful status wording:
+- “Details provided by advertiser”.
+- “Not provided”.
+- “Not independently verified”.
+- “Not applicable”.
+
+Do not state that a property is legally clear, title verified, government approved or RERA approved unless there is evidence and a real verification process. RERA registration does not prove clear title or every aspect of legal compliance. The platform is not a legal certification service.
+
+Useful official reference URLs for informational links (verify current URLs before public launch):
+- Gujarat RERA: https://gujrera.gujarat.gov.in/
+- Gujarat Revenue Department: https://revenuedepartment.gujarat.gov.in/
+- AnyRoR: https://anyror.gujarat.gov.in/
+- Gujarat Industrial Development Corporation: https://gidc.gujarat.gov.in/
+- India Code: https://www.indiacode.nic.in/
+
+VASTU:
+- Optional seller-provided data only, such as facing, entrance or kitchen direction.
+- Never infer from photos/floor plans.
+- Never make it a mandatory filter.
+
+GIDC / INDUSTRIAL:
+- Support GIDC/Non-GIDC, estate name, plot/built-up area, clear height, power capacity, water, gas if supplied, truck access, loading/unloading and permission fields.
+- Do not imply that a GIDC address confirms all operational approvals.
+
+PHONE NUMBERS:
+- Use +91 convention.
+- Validate a reasonable 10-digit Indian mobile number for the demo.
+- Do not hardcode a developer's personal number.
+
+LANGUAGE:
+- Initial UI in consistent English.
+- Keep labels/content centralised so Gujarati/Hindi localisation can be added later.
+- Do not randomly mix Gujarati, Hindi and English in the same UI.
+
+======================================================================
+20. COMPONENT ARCHITECTURE AND TECHNOLOGY
+======================================================================
+
+Preferred stack for a new implementation:
+- Next.js App Router using the stable version compatible with the workspace.
+- React.
+- TypeScript with strict checks where practical.
+- Tailwind CSS.
+- shadcn/ui or accessible headless primitives for dialogs, sheets, selects, accordions and other complex UI where useful.
+- Lucide icons.
+- GSAP for selective animation.
+- Embla or Swiper for carousels, one only.
+- Zod and React Hook Form for complex form validation if useful and not already available.
+- A chart library only if charts are genuinely used.
+
+Do not blindly upgrade existing packages or install duplicate libraries. Inspect package.json and the lockfile first. Keep dependencies focused. Prefer Server Components for static content and Client Components only where interaction requires them. Do not turn the entire app into a client component unnecessarily.
+
+SUGGESTED STRUCTURE (ADAPT TO THE APP ROUTER PROJECT):
+
+app/
+  layout.tsx
+  page.tsx
+  globals.css
+  buy/page.tsx
+  rent/page.tsx
+  commercial/page.tsx
+  industrial/page.tsx
+  properties/page.tsx
+  property/[slug]/page.tsx
+  projects/page.tsx
+  projects/[slug]/page.tsx
+  locations/page.tsx
+  locations/[city]/page.tsx
+  locations/[city]/[locality]/page.tsx
+  sell/page.tsx
+  tools/page.tsx
+  tools/emi-calculator/page.tsx
+  tools/affordability-calculator/page.tsx
+  tools/price-per-sqft/page.tsx
+  tools/area-converter/page.tsx
+  tools/rental-yield/page.tsx
+  tools/rent-vs-buy/page.tsx
+  tools/purchase-cost/page.tsx
+  favorites/page.tsx
+  compare/page.tsx
+  about/page.tsx
+  services/page.tsx
+  contact/page.tsx
+  faq/page.tsx
+  agents/page.tsx (optional)
+  agents/[slug]/page.tsx (optional)
+  privacy-policy/page.tsx
+  terms/page.tsx
+  disclaimer/page.tsx
+
+components/
+  layout/
+    SiteHeader
+    DesktopNavigation
+    MegaMenu
+    MobileNavigation
+    SiteFooter
+    Breadcrumbs
+  search/
+    PropertySearch
+    SearchIntentTabs
+    PropertyTypeSelector
+    LocationAutocomplete
+    SearchFilterChips
+    FilterPopover
+    FilterSidebar
+    MobileFilterSheet
+    ActiveFilterChips
+    SortSelect
+  property/
+    PropertyCard
+    PropertyCardGrid
+    PropertyCardList
+    PropertyGallery
+    GalleryLightbox
+    PropertySummary
+    PropertySpecs
+    PropertyDescription
+    PropertyAmenities
+    PropertyLocation
+    PropertyLegalDetails
+    PropertyAdvertiserPanel
+    SimilarProperties
+    FavoriteButton
+    CompareButton
+  project/
+    ProjectCard
+    ProjectGallery
+    ProjectSpecs
+  location/
+    CityCard
+    LocalityCard
+  finance/
+    EmiCalculator
+    AffordabilityCalculator
+    AreaConverter
+    PricePerSqFtCalculator
+    RentalYieldCalculator
+    RentVsBuyCalculator
+    PurchaseCostEstimator
+  forms/
+    EnquiryForm
+    SellPropertyForm
+    PartnerEnquiryForm
+    ContactForm
+  ui/
+    Button, Input, Select, Badge, Dialog, Sheet, Accordion, Tabs,
+    Skeleton, EmptyState, Toast, Tooltip, Carousel and other primitives.
+
+lib/
+  data/
+    property-repository
+    project-repository
+    location-repository
+  search/
+    parse-search-params
+    build-search-params
+    filter-properties
+    sort-properties
+  format/
+    currency
+    area
+    date
+    phone
+  calculations/
+    emi
+    affordability
+    rental-yield
+    rent-vs-buy
+    purchase-cost
+    area-conversion
+  storage/
+    favorites
+    compare
+    recently-viewed
+    recent-searches
+  validation/
+    enquiry-schema
+  config/
+    site-config
+  animation/
+    gsap-client-setup and reusable hooks
+
+types/
+  property
+  project
+  location
+  agent
+  search
+
+ data/ or src/data/
+  properties.json
+  projects.json
+  locations.json
+  agents.json
+  amenities.json
+  locality-insights.json (optional)
+  price-trends.json (optional)
+  faq.json
+  site-config.json
+
+The exact folder structure can vary, but keep routes, components, data access, types, formatting, calculations, storage and configuration separate and maintainable.
+
+======================================================================
+21. RESPONSIVE DESIGN, ACCESSIBILITY AND PERFORMANCE
+======================================================================
+
+Test at minimum:
+- Large desktop: 1440px.
+- Laptop: 1280px.
+- Tablet: 768px–1024px.
+- Mobile: 390px, 375px and 360px.
+
+RESPONSIVE CHECKS:
+- Mega menus fit the viewport and do not overflow.
+- Header remains compact and usable.
+- Search tabs and property filters remain practical.
+- Search input does not become too narrow.
+- Filter popovers become mobile sheets.
+- Result cards remain readable.
+- Mobile search results are single-column.
+- Gallery supports touch gestures and keyboard interaction.
+- Sticky enquiry actions do not cover content.
+- Carousels swipe naturally and are not clipped.
+- Long locality names wrap correctly.
+- Indian price strings never overflow.
+- No horizontal page scrolling at narrow widths.
+
+ACCESSIBILITY:
+- Semantic HTML and correct heading hierarchy.
+- Keyboard-operable navigation, menus, filters, dialogs and carousels.
+- Visible focus states.
+- Proper aria-labels and aria-expanded/aria-controls.
+- Correct focus management in dialogs and sheets.
+- Sufficient contrast.
+- Status must not be indicated by colour alone.
+- Meaningful alt text for property images.
+- Reduced-motion support.
+- Touch targets should be comfortably usable.
+
+PERFORMANCE:
+- Use Next/Image or the project's existing image optimisation.
+- Set image dimensions/aspect ratios to prevent layout shift.
+- Prioritise only the main hero image where appropriate.
+- Lazy-load below-the-fold media.
+- Avoid loading every carousel image immediately.
+- Keep animation code client-only and limited.
+- Avoid unnecessary dependencies and large client bundles.
+- Avoid hydration warnings, console errors and layout shifts.
+
+======================================================================
+22. SEO AND TECHNICAL QUALITY
+======================================================================
+
+- Use descriptive page titles and metadata.
+- Use dynamic metadata for property, project, city and locality pages.
+- Add Open Graph metadata where practical.
+- Use meaningful breadcrumbs and internal links.
+- Add structured data only when it accurately reflects supplied page data.
+- Never emit fake review ratings, fake addresses, fake offers or fabricated price data in structured data.
+- Unknown slugs must render a proper not-found page.
+- Avoid indexable thin/empty city/locality pages; use appropriate noindex or useful empty-state handling where needed.
+- Do not add blog SEO or article schema because there is no blog.
+- Ensure the project can run and build using the documented package scripts.
+
+======================================================================
+23. IMPLEMENTATION ORDER — DO NOT SKIP THE CORE EXPERIENCE
+======================================================================
+
+Follow this order. The agent must keep implementing rather than stopping after a plan.
+
+STAGE A — WORKSPACE INSPECTION AND PRODUCT FOUNDATION
+1. Inspect workspace, package.json, lockfile, app structure, existing routes, assets and dependencies.
+2. Identify brand logo, actual contact details, image assets and any reliable business content.
+3. Decide which existing technical foundations can be retained and which UI must be rebuilt.
+4. Define product types and local JSON data contracts.
+5. Create design tokens, typography and shared UI primitives.
+6. Build the main responsive layout, header, mega menus, mobile navigation and footer.
+
+STAGE B — SEARCH-FIRST EXPERIENCE
+7. Build the homepage hero and tabbed search component.
+8. Implement location autocomplete and category selector.
+9. Implement dynamic filter popovers/sheets, Posted By and category-specific controls.
+10. Create the typed search model and URL parameter parser/serializer.
+11. Implement the results page with real JSON filtering, sorting, active chips, pagination and empty states.
+12. Implement polished category-aware property cards.
+13. Test that different searches return genuinely different results.
+
+STAGE C — PROPERTY DETAIL AND PROJECT EXPERIENCE
+14. Build the full property detail dossier.
+15. Implement image gallery/lightbox and optional floor plans/videos only when assets exist.
+16. Add category-specific property specifications and amenities.
+17. Add location/map fallback and legal/documentation sections.
+18. Add locality intelligence and price charts only when data exists and is labelled correctly.
+19. Implement similar-property selection and related-property carousels.
+20. Add enquiry panel, mobile action bar and working local forms.
+21. Build project listing and project detail pages.
+
+STAGE D — CITY, CATEGORY AND SUPPORT PAGES
+22. Build Buy, Rent, Commercial and Industrial pages using shared components.
+23. Build Gujarat locations, city and locality discovery.
+24. Build Sell/Owner and Partner enquiry pages.
+25. Build About, Services, Contact and FAQ pages.
+26. Build legal/disclaimer draft pages.
+27. Build Favourites and Compare pages.
+
+STAGE E — TOOLS AND CLIENT STATE
+28. Implement EMI, affordability, price/sq.ft., area conversion, rental yield, rent-vs-buy and purchase-cost tools.
+29. Implement favourites, compare, recently viewed and recent searches using reusable LocalStorage utilities.
+30. Add share/copy behaviour and other small UX actions.
+
+STAGE F — ANIMATION, RESPONSIVENESS AND QA
+31. Add GSAP animations selectively and safely.
+32. Add responsive carousel behaviours.
+33. Test desktop, tablet and mobile sizes.
+34. Test keyboard interaction, focus management and reduced motion.
+35. Test all routes, links, query parameters, filter combinations, forms and storage behaviours.
+36. Run lint, TypeScript checks and production build.
+37. Fix errors and warnings caused by the implementation.
+38. If browser automation or Playwright is available, run core journey checks. Do not install a heavy test stack without a clear reason.
+
+Do not spend most of the implementation time polishing the hero while search, filtering, property details or navigation remain broken. Prioritise a complete working marketplace.
+
+======================================================================
+24. FINAL QUALITY AND ACCEPTANCE CHECKLIST
+======================================================================
+
+The website is not complete until the relevant criteria below pass.
+
+PRODUCT AND DESIGN:
+[ ] The website is a new cohesive design, not a minor reskin of the previous basic site.
+[ ] It feels like a modern Indian property marketplace, with familiar large-portal usability and an original brand identity.
+[ ] Typography, grid, spacing, buttons, cards and surfaces are consistent.
+[ ] Property photography is high quality, varied and correctly cropped.
+[ ] Homepage search is visible early and does not sit below an oversized hero.
+[ ] Commercial, industrial and land pages have category-appropriate design and information.
+
+NAVIGATION:
+[ ] Header and footer links work.
+[ ] Desktop mega menus open on hover/click and close on Escape/outside click.
+[ ] Mega menus have the three-part structure and useful real links.
+[ ] Mobile menu works without hover.
+[ ] No dead navigation items or fake dashboard/login controls exist.
+
+SEARCH:
+[ ] Search tabs change actual search state.
+[ ] Location autocomplete uses Gujarat city/locality fixtures.
+[ ] Property-type dropdown works.
+[ ] Budget, BHK, Construction Status, Posted By and relevant category filters work.
+[ ] All visible filters actually filter JSON data.
+[ ] Sorting works.
+[ ] Active chips can be removed individually.
+[ ] Clear All works.
+[ ] Search URL is shareable and refresh restores the selected state.
+[ ] Browser back/forward works sensibly.
+[ ] Empty states help broaden the search.
+[ ] Result count is based on filtered data.
+
+PROPERTY AND PROJECTS:
+[ ] Property cards open correct detail slugs.
+[ ] Card fields adapt to residential/commercial/industrial/land categories.
+[ ] Property gallery and lightbox work.
+[ ] Floor plans/videos appear only when real data exists.
+[ ] Property specifications display only actual fixture values.
+[ ] Legal/documentation labels are accurate and cautious.
+[ ] Similar properties use a deterministic matching rule.
+[ ] Project records and property unit records remain separate.
+
+TOOLS AND PREFERENCES:
+[ ] EMI calculator works and handles edge cases.
+[ ] Affordability calculator works and explains assumptions.
+[ ] Price per sq.ft. calculator works.
+[ ] Area converter works and treats Bigha/Vigha cautiously.
+[ ] Rental yield calculator works.
+[ ] Rent vs Buy calculator works and explains assumptions.
+[ ] Purchase cost estimator uses editable assumptions and clear disclaimers.
+[ ] Favourites persist locally.
+[ ] Compare persists locally and uses category-aware rows.
+[ ] Recently viewed and recent searches work.
+
+FORMS AND DATA:
+[ ] Forms validate required fields and show accessible errors.
+[ ] Demo success messages do not claim messages were actually sent.
+[ ] Personal enquiry details are not silently stored in LocalStorage.
+[ ] No real contact information has been invented.
+[ ] Demo listings are clearly identifiable as sample data.
+[ ] No fake verified badges, RERA numbers, legal clearances, reviews or market claims exist.
+
+ANIMATION AND EXPERIENCE:
+[ ] GSAP is used selectively for meaningful motion.
+[ ] Mega menu, search panel, popovers, gallery and section reveals feel polished.
+[ ] Animations do not cause layout shift or block interaction.
+[ ] Reduced-motion preference is respected.
+[ ] Carousels work with mouse, keyboard and touch.
+
+RESPONSIVE / ACCESSIBILITY / TECHNICAL:
+[ ] Desktop, tablet and mobile layouts are polished.
+[ ] No horizontal overflow at 360px mobile width.
+[ ] Keyboard focus is visible.
+[ ] Dialogs/sheets are accessible and closable.
+[ ] Images have alt text and stable dimensions.
+[ ] No major console errors or hydration warnings.
+[ ] TypeScript checks pass.
+[ ] Lint passes, where configured.
+[ ] Production build passes.
+[ ] No backend, database, auth, dashboard, blog or real publishing workflow was added.
+
+======================================================================
+25. HOW TO WORK AND WHAT TO REPORT
+======================================================================
+
+Treat this document as the source of truth. Make reasonable product/design decisions without repeatedly asking for approval on details already specified here.
+
+Before implementation:
+- Briefly summarise the workspace/framework discovered.
+- Identify existing logo/assets/contact details that can safely be reused.
+- Note any missing brand/contact content that will use configuration placeholders.
+- Then continue into implementation. Do not stop at the summary or wait for approval.
+
+During implementation:
+- Build and test the actual application.
+- Do not claim a feature is complete until it works.
+- If a requirement needs a paid API key or backend, implement an honest frontend-only fallback and state the limitation.
+- If a data point is not supplied, omit it or label it as not provided. Do not fabricate it to make the page look full.
+- Keep the code maintainable and typed.
+
+At completion, report:
+1. Routes/pages implemented.
+2. Major components created.
+3. Search, filters, mega menus and other interactions now working.
+4. Tools/calculators implemented.
+5. JSON datasets added and approximate record counts.
+6. Dependencies added and why.
+7. Features that remain demo-only because this phase has no backend.
+8. Commands run (lint/typecheck/build) and honest results.
+9. Any remaining missing assets, configuration values or limitations.
+
+Do not claim all tests pass if they were not run. Do not claim a visual feature works if it is only a static placeholder.
+
+======================================================================
+26. FIRST TASK — EXECUTE NOW
+======================================================================
+
+Inspect the current workspace and then build the new website from the ground up using this prompt.
+
+Start with the design system, site configuration, typed data model and coherent Gujarat JSON fixtures. Build the header and fully functional mega menus, then the homepage search experience, search-results page and rich property-detail page. Continue through the remaining required public routes, tools, preference features, animations and responsive QA.
+
+The final outcome must be a complete, highly polished, 99acres-inspired Gujarat property marketplace with original branding, strong visual design, genuine working tools, functional search and filters, useful property details, meaningful animation and excellent mobile usability.
+
+Do not deliver a boring static website. Do not deliver only the homepage. Do not leave tools, filters, buttons or navigation as decoration. Build the complete working frontend prototype described above.
+
+END OF MASTER GREENFIELD BUILD PROMPT

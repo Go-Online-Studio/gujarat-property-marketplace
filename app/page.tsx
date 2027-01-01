@@ -16,13 +16,11 @@ import {
 } from 'lucide-react';
 import {
   getAllCities,
-  getAllProjects,
   getAllProperties,
   getCityCountMap,
 } from '@/lib/data/repositories';
 import { PropertySearch } from '@/components/search/PropertySearch';
 import { PropertyCard } from '@/components/property/PropertyCard';
-import { ProjectCard } from '@/components/project/ProjectCard';
 import { CarouselRail } from '@/components/ui/CarouselRail';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { HomeMotionWrapper } from '@/components/home/HomeMotionWrapper';
@@ -32,7 +30,6 @@ import { siteConfig } from '@/lib/config/site';
 
 export default function HomePage() {
   const allProperties = getAllProperties();
-  const projects = getAllProjects();
   const cities = getAllCities();
   const cityCounts = getCityCountMap();
 
@@ -59,6 +56,10 @@ export default function HomePage() {
   const industrialListings = allProperties
     .filter((p) => p.category === 'industrial')
     .slice(0, 6);
+
+  const underConstructionListings = allProperties.filter(
+    (p) => p.constructionStatus === 'under-construction' || p.constructionStatus === 'new-booking'
+  );
 
   const categoryTiles = [
     {
@@ -149,7 +150,7 @@ export default function HomePage() {
           </div>
 
           <p className="mt-4 text-xs text-[#AAB8CC]" data-hero-reveal>
-            {siteConfig.demoDisclosureShort} All listings, prices, and projects in this phase are sample data.
+            {siteConfig.demoDisclosureShort} All listings and prices in this phase are sample data.
           </p>
         </div>
       </section>
@@ -282,25 +283,27 @@ export default function HomePage() {
           </CarouselRail>
         </div>
 
-        {/* New Launch Projects Carousel */}
-        <div data-section-reveal>
-          <CarouselRail
-            title="New launch projects (demo directory)"
-            subtitle="Explore residential and commercial developments separately from individual resale units."
-            action={
-              <Link
-                href="/projects"
-                className="text-sm font-semibold text-[#246BFD] hover:text-[#1857D6] whitespace-nowrap"
-              >
-                All projects
-              </Link>
-            }
-          >
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </CarouselRail>
-        </div>
+        {/* Under Construction & New Launch Listings (direct property cards, no separate Projects section) */}
+        {underConstructionListings.length > 0 && (
+          <div data-section-reveal>
+            <CarouselRail
+              title="Under construction & new launch listings"
+              subtitle="Listed directly by owners and dealers with construction status and indicative possession timelines."
+              action={
+                <Link
+                  href="/properties?status=under-construction,new-booking"
+                  className="text-sm font-semibold text-[#246BFD] hover:text-[#1857D6] whitespace-nowrap"
+                >
+                  View all
+                </Link>
+              }
+            >
+              {underConstructionListings.map((property) => (
+                <PropertyCard key={property.id} property={property} />
+              ))}
+            </CarouselRail>
+          </div>
+        )}
 
         {/* Browse by Budget */}
         <section data-section-reveal className="rounded-2xl border border-[#E1E7EF] bg-white p-5 sm:p-8">
@@ -482,7 +485,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Owner / Partner Enquiry CTA */}
+        {/* Owner / Dealer Listing Intake CTA */}
         <section
           data-section-reveal
           className="flex flex-col gap-5 rounded-2xl border border-[#E1E7EF] bg-white p-6 sm:p-8 md:flex-row md:items-center md:justify-between"
@@ -504,10 +507,10 @@ export default function HomePage() {
               Owner Enquiry
             </Link>
             <Link
-              href="/contact?topic=builder"
+              href="/sell?role=dealer"
               className="inline-flex h-11 items-center justify-center rounded-lg border border-[#CBD5E1] bg-white px-5 text-sm font-semibold text-[#142238] hover:bg-[#F5F7FA] transition-colors"
             >
-              Partner Enquiry
+              Dealer Enquiry
             </Link>
           </div>
         </section>

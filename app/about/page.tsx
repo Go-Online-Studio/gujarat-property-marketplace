@@ -23,7 +23,7 @@ export default function AboutPage() {
         <p className="text-sm sm:text-[15px] leading-relaxed text-[#263445]">
           Kshetra is a Gujarat-focused real estate marketplace prototype built around fast search,
           transparent property specifications, and distinct discovery flows for residential homes,
-          rentals, commercial spaces, industrial GIDC estates, plots, and new-launch projects.
+          rentals, commercial spaces, industrial GIDC estates, and plots.
         </p>
         <p className="text-sm sm:text-[15px] leading-relaxed text-[#263445]">
           Rather than inventing company history, awards, customer counts, or verification badges,
@@ -41,7 +41,7 @@ export default function AboutPage() {
           <div>
             <h2 className="text-base font-bold text-[#142238]">API-ready frontend</h2>
             <p className="mt-1.5 text-sm text-[#667386]">
-              Property, project, location, and enquiry logic sit behind clean typed modules so a live backend and database can replace local JSON fixtures later.
+              Property, location, and enquiry logic sit behind clean typed modules so a live backend and database can replace local fixtures later.
             </p>
           </div>
         </div>

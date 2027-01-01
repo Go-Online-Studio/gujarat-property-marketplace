@@ -1,10 +1,9 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import type { PropertyRecord } from '@/types/property';
-import type { SearchTabKey } from '@/types/search';
+import type { SearchFilters, SearchTabKey } from '@/types/search';
 import { PropertySearch } from '@/components/search/PropertySearch';
-import { PropertyCard } from '@/components/property/PropertyCard';
+import { SearchResultsClient } from '@/components/search/SearchResultsClient';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { SafeImage } from '@/components/ui/SafeImage';
 import { cn } from '@/lib/utils';
@@ -16,9 +15,10 @@ interface CategoryLandingViewProps {
   subtitle: string;
   heroImage: string;
   searchTab: SearchTabKey;
+  basePath: string;
+  defaultFilters: Pick<Partial<SearchFilters>, 'intent' | 'category'>;
   theme?: 'default' | 'commercial' | 'industrial';
   quickLinks: { label: string; subtitle: string; href: string }[];
-  properties: PropertyRecord[];
   propertiesHeading: string;
   propertiesSubheading: string;
   bottomGuide?: { title: string; points: { heading: string; text: string }[] };
@@ -31,9 +31,10 @@ export function CategoryLandingView({
   subtitle,
   heroImage,
   searchTab,
+  basePath,
+  defaultFilters,
   theme = 'default',
   quickLinks,
-  properties,
   propertiesHeading,
   propertiesSubheading,
   bottomGuide,
@@ -107,28 +108,27 @@ export function CategoryLandingView({
           </div>
         </section>
 
-        {/* Filtered Property Grid */}
-        <section>
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#142238]">
-                {propertiesHeading}
-              </h2>
-              <p className="mt-1 text-sm text-[#667386]">{propertiesSubheading}</p>
+        {/* Shared Interactive Search, Filters, Sorting & Pagination */}
+        <Suspense
+          fallback={
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="hidden h-96 rounded-xl border border-[#E1E7EF] bg-white lg:col-span-3 lg:block animate-pulse" />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-9 xl:grid-cols-3">
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <div key={n} className="h-80 rounded-xl border border-[#E1E7EF] bg-white animate-pulse" />
+                ))}
+              </div>
             </div>
-            <Link
-              href={searchTab === 'industrial' ? '/properties?category=industrial' : searchTab === 'commercial' ? '/properties?category=commercial' : searchTab === 'rent' ? '/properties?intent=rent' : '/properties?intent=buy'}
-              className="text-sm font-semibold text-[#246BFD] hover:text-[#1857D6]"
-            >
-              Filter all results
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {properties.map((p) => (
-              <PropertyCard key={p.id} property={p} />
-            ))}
-          </div>
-        </section>
+          }
+        >
+          <SearchResultsClient
+            basePath={basePath}
+            defaultFilters={defaultFilters}
+            embedded
+            headingOverride={propertiesHeading}
+            subheadingOverride={propertiesSubheading}
+          />
+        </Suspense>
 
         {/* Optional Buying/Industrial Checklist */}
         {bottomGuide && (

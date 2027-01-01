@@ -4,13 +4,13 @@ import type {
   PostedByType,
   PropertyCategory,
   PropertySubtype,
+  TenantPreference,
   TransactionIntent,
 } from './property';
 
 export type SearchTabKey =
   | 'buy'
   | 'rent'
-  | 'projects'
   | 'commercial'
   | 'industrial'
   | 'land';
@@ -41,6 +41,8 @@ export interface SearchFilters {
   postedBy: PostedByType[];
   amenities: string[];
   gidcOnly?: boolean;
+  zeroBrokerageOnly?: boolean;
+  tenantPreferences: TenantPreference[];
   sort: SortOption;
   page: number;
   pageSize: number;

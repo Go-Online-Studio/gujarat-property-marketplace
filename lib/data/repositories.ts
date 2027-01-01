@@ -1,18 +1,13 @@
 import { ALL_PROPERTIES } from '@/data/properties';
-import projectsData from '@/data/projects.json';
 import locationsData from '@/data/locations.json';
-import insightsData from '@/data/locality-insights.json';
 import faqData from '@/data/faq.json';
 import type { PropertyRecord } from '@/types/property';
-import type { ProjectRecord } from '@/types/project';
-import type { CityRecord, LocalityInsightRecord, LocalityRecord } from '@/types/location';
+import type { CityRecord, LocalityRecord } from '@/types/location';
 import type { SearchFilters } from '@/types/search';
 import { filterProperties, sortProperties } from '@/lib/search/search-engine';
 import { getPrimaryAreaSqFt } from '@/lib/format/area';
 
-const PROJECTS = projectsData as unknown as ProjectRecord[];
 const CITIES = locationsData as unknown as CityRecord[];
-const INSIGHTS = insightsData as unknown as LocalityInsightRecord[];
 
 export interface FaqCategory {
   category: string;
@@ -95,10 +90,6 @@ export function getSimilarProperties(target: PropertyRecord, limit = 6): Propert
     .map((entry) => entry.candidate);
 }
 
-export function getPropertiesByProject(projectId: string): PropertyRecord[] {
-  return ALL_PROPERTIES.filter((p) => p.projectId === projectId);
-}
-
 export function getPropertiesByCity(citySlug: string): PropertyRecord[] {
   return ALL_PROPERTIES.filter((p) => p.citySlug === citySlug);
 }
@@ -113,18 +104,6 @@ export function getCityCountMap(): Record<string, number> {
     map[p.citySlug] = (map[p.citySlug] ?? 0) + 1;
   }
   return map;
-}
-
-export function getAllProjects(): ProjectRecord[] {
-  return PROJECTS;
-}
-
-export function getProjectBySlug(slug: string): ProjectRecord | undefined {
-  return PROJECTS.find((p) => p.slug === slug);
-}
-
-export function getProjectById(id: string): ProjectRecord | undefined {
-  return PROJECTS.find((p) => p.id === id);
 }
 
 export function getAllCities(): CityRecord[] {
@@ -155,10 +134,6 @@ export function getLocalityBySlug(citySlug: string, localitySlug: string): Local
   );
 }
 
-export function getInsightByCity(citySlug: string): LocalityInsightRecord | undefined {
-  return INSIGHTS.find((i) => i.citySlug === citySlug);
-}
-
 export function getFaqCategories(): FaqCategory[] {
   return faqData as FaqCategory[];
 }
@@ -167,7 +142,7 @@ export interface LocationSuggestion {
   id: string;
   label: string;
   subtitle: string;
-  type: 'city' | 'locality' | 'project';
+  type: 'city' | 'locality';
   citySlug: string;
   localitySlug?: string;
   query?: string;
@@ -208,22 +183,6 @@ export function getLocationSuggestions(input: string, limit = 8): LocationSugges
           citySlug: city.slug,
           localitySlug: loc.slug,
           isGidc: loc.isGidc,
-        });
-      }
-    }
-  }
-
-  if (q.length >= 2) {
-    for (const proj of PROJECTS) {
-      if (proj.name.toLowerCase().includes(q) || proj.locality.toLowerCase().includes(q)) {
-        out.push({
-          id: `proj-${proj.id}`,
-          label: proj.name,
-          subtitle: `Project · ${proj.locality}, ${proj.city}`,
-          type: 'project',
-          citySlug: proj.citySlug,
-          localitySlug: proj.localitySlug,
-          query: proj.name.replace(' (Demo Project)', ''),
         });
       }
     }

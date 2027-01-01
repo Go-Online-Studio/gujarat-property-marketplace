@@ -97,7 +97,7 @@ test('search params round-trip and filtering respects category isolation & AND/O
     category: 'residential',
     city: 'vadodara',
     bhk: [3, 4],
-    postedBy: ['owner', 'builder'],
+    postedBy: ['owner', 'dealer'],
     sort: 'price-asc',
   });
   const qs = buildSearchParams(input);
@@ -106,7 +106,7 @@ test('search params round-trip and filtering respects category isolation & AND/O
   assert.equal(parsed.category, 'residential');
   assert.equal(parsed.city, 'vadodara');
   assert.deepEqual(parsed.bhk, [3, 4]);
-  assert.deepEqual(parsed.postedBy, ['owner', 'builder']);
+  assert.deepEqual(parsed.postedBy, ['owner', 'dealer']);
   assert.equal(parsed.sort, 'price-asc');
 
   const all = getAllProperties();
@@ -141,4 +141,190 @@ test('similar properties matcher returns coherent category matches without self'
 
   const suggestions = getLocationSuggestions('baroda');
   assert.ok(suggestions.some((s) => s.citySlug === 'vadodara'));
+});
+
+test('per-bed pricing and PG / zero-brokerage / tenant preference filters work accurately', () => {
+  assert.equal(
+    formatPropertyPrice({ amount: 7000, currency: 'INR', frequency: 'bed' }),
+    '₹7,000/bed'
+  );
+
+  const all = getAllProperties();
+  const pgFilters = createEmptyFilters({
+    intent: 'rent',
+    category: 'residential',
+    subtypes: ['pg'],
+  });
+  const pgResults = filterProperties(all, pgFilters);
+  assert.ok(pgResults.length >= 3);
+  assert.ok(pgResults.every((p) => p.subtype === 'pg'));
+  assert.equal(
+    buildSearchHeading(pgFilters),
+    'PG & student rooms for rent across Gujarat'
+  );
+
+  const zeroBrok = filterProperties(
+    all,
+    createEmptyFilters({ zeroBrokerageOnly: true })
+  );
+  assert.ok(zeroBrok.length > 0);
+  assert.ok(zeroBrok.every((p) => p.zeroBrokerage === true));
+
+  const girlsOnly = filterProperties(
+    all,
+    createEmptyFilters({ intent: 'rent', tenantPreferences: ['girls-only'] })
+  );
+  assert.ok(girlsOnly.length >= 1);
+  assert.ok(girlsOnly.every((p) => p.residential?.tenantPreference?.includes('girls-only')));
+});
+
+test('Instagram URL converter accepts reels/posts/username prefixes and blocks stories & direct video files', async () => {
+  const { toInstagramEmbedUrl } = await import('./embeds/url-converters');
+
+  const reel = toInstagramEmbedUrl('https://www.instagram.com/reel/CxYZ12345/?igsh=abc');
+  assert.equal(reel.valid, true);
+  assert.equal(reel.embedUrl, 'https://www.instagram.com/reel/CxYZ12345/embed/');
+  assert.equal(reel.permalink, 'https://www.instagram.com/reel/CxYZ12345/');
+
+  const reelsNorm = toInstagramEmbedUrl('https://www.instagram.com/myhandle/reels/AbCd99/');
+  assert.equal(reelsNorm.valid, true);
+  assert.equal(reelsNorm.kind, 'reel');
+  assert.equal(reelsNorm.embedUrl, 'https://www.instagram.com/reel/AbCd99/embed/');
+
+  const post = toInstagramEmbedUrl('https://instagram.com/p/AbCdEf987/');
+  assert.equal(post.valid, true);
+  assert.equal(post.embedUrl, 'https://www.instagram.com/p/AbCdEf987/embed/');
+
+  const tv = toInstagramEmbedUrl('https://www.instagram.com/tv/TvCode1234/');
+  assert.equal(tv.valid, true);
+  assert.equal(tv.embedUrl, 'https://www.instagram.com/tv/TvCode1234/embed/');
+
+  const story = toInstagramEmbedUrl('https://www.instagram.com/stories/user/123456/');
+  assert.equal(story.valid, false);
+  assert.match(story.error ?? '', /stories/i);
+
+  const mp4 = toInstagramEmbedUrl('https://cdn.example.com/walkthrough.mp4');
+  assert.equal(mp4.valid, false);
+  assert.match(mp4.error ?? '', /direct video files/i);
+
+  const mov = toInstagramEmbedUrl('https://www.instagram.com/reel/clip.mov');
+  assert.equal(mov.valid, false);
+
+  const youtube = toInstagramEmbedUrl('https://www.youtube.com/watch?v=abc123');
+  assert.equal(youtube.valid, false);
+});
+
+test('YouTube URL converter detects orientation, preserves timestamps, and sanitizes photo URLs', async () => {
+  const { parseYouTubeUrl, parseStartSeconds, sanitizePhotoUrl, toYouTubeEmbedUrl } =
+    await import('./embeds/url-converters');
+
+  assert.equal(parseStartSeconds('1m30s'), 90);
+  assert.equal(parseStartSeconds('1h2m3s'), 3723);
+  assert.equal(parseStartSeconds('45'), 45);
+
+  const watch = parseYouTubeUrl('https://www.youtube.com/watch?v=AbCdEf12345&t=1m15s');
+  assert.ok(watch);
+  assert.equal(watch.orientation, 'horizontal');
+  assert.equal(watch.startSeconds, 75);
+  assert.equal(watch.embedUrl, 'https://www.youtube-nocookie.com/embed/AbCdEf12345?rel=0&autoplay=1&start=75');
+  assert.equal(watch.thumbnailUrl, 'https://i.ytimg.com/vi/AbCdEf12345/hqdefault.jpg');
+
+  const shortUrl = parseYouTubeUrl('https://youtu.be/XyZ98765432?start=20');
+  assert.ok(shortUrl);
+  assert.equal(shortUrl.orientation, 'horizontal');
+  assert.equal(shortUrl.startSeconds, 20);
+
+  const live = parseYouTubeUrl('https://www.youtube.com/live/LiveId12345');
+  assert.ok(live);
+  assert.equal(live.orientation, 'horizontal');
+
+  const ytShort = parseYouTubeUrl('https://www.youtube.com/shorts/ShortId1234');
+  assert.ok(ytShort);
+  assert.equal(ytShort.orientation, 'vertical');
+
+  assert.equal(parseYouTubeUrl('https://www.youtube.com/watch?v=tooShort'), null);
+  assert.equal(toYouTubeEmbedUrl('https://cdn.example.com/tour.mp4').valid, false);
+
+  assert.equal(sanitizePhotoUrl('https://example.com/a.jpg'), 'https://example.com/a.jpg');
+  assert.equal(sanitizePhotoUrl('/images/living.jpg'), '/images/living.jpg');
+  assert.equal(sanitizePhotoUrl('javascript:alert(1)'), null);
+  assert.equal(sanitizePhotoUrl('   '), null);
+});
+
+test('Google Maps URL converter handles place, coords, iframe snippet, and short links', async () => {
+  const { toGoogleMapsEmbedUrl, formatRelativeUploadDate } = await import('./embeds/url-converters');
+
+  const place = toGoogleMapsEmbedUrl(
+    'https://www.google.com/maps/place/Gotri,+Vadodara/@22.3125,73.1355,15z',
+    'Gotri, Vadodara'
+  );
+  assert.equal(place.source, 'coords');
+  assert.ok(place.embedUrl.includes('output=embed'));
+  assert.ok(place.embedUrl.includes('22.3125'));
+
+  const iframe = toGoogleMapsEmbedUrl(
+    '<iframe src="https://www.google.com/maps/embed?pb=!1m18"></iframe>',
+    'Alkapuri, Vadodara'
+  );
+  assert.equal(iframe.source, 'iframe-src');
+  assert.equal(iframe.embedUrl, 'https://www.google.com/maps/embed?pb=!1m18');
+
+  const short = toGoogleMapsEmbedUrl('https://maps.app.goo.gl/XyZ1234', 'Gotri, Vadodara');
+  assert.equal(short.isShortLinkFallback, true);
+  assert.equal(short.openUrl, 'https://maps.app.goo.gl/XyZ1234');
+
+  assert.equal(formatRelativeUploadDate('2026-12-31', '2026-12-31'), 'Today');
+  assert.equal(formatRelativeUploadDate('2026-12-30', '2026-12-31'), 'Yesterday');
+  assert.equal(formatRelativeUploadDate('2026-12-26', '2026-12-31'), '5d ago');
+});
+
+test('all properties use strictly owner or dealer roles with zero forbidden terms', () => {
+  const all = getAllProperties();
+  const forbidden = /\b(agent|agents|builder|builders|developer|developers|partner|partners)\b/i;
+  for (const p of all) {
+    assert.ok(
+      p.postedByType === 'owner' || p.postedByType === 'dealer',
+      `Unexpected postedByType "${p.postedByType}" on ${p.id}`
+    );
+    assert.equal(forbidden.test(p.advertiserLabel), false, `Forbidden label on ${p.id}: ${p.advertiserLabel}`);
+    assert.equal(forbidden.test(p.advertiserProfile?.roleLabel ?? ''), false, `Forbidden roleLabel on ${p.id}`);
+    assert.equal(forbidden.test(p.advertiserProfile?.bio ?? ''), false, `Forbidden bio on ${p.id}`);
+    assert.equal(forbidden.test(p.advertiserProfile?.name ?? ''), false, `Forbidden name on ${p.id}`);
+  }
+});
+
+test('construction status filters work directly on properties with no separate project links', async () => {
+  const { CONSTRUCTION_STATUS_LABELS } = await import('./search/search-engine');
+  const all = getAllProperties();
+
+  const ucAndNew = filterProperties(
+    all,
+    createEmptyFilters({ constructionStatuses: ['under-construction', 'new-booking'] })
+  );
+  assert.ok(ucAndNew.length >= 3);
+  assert.ok(
+    ucAndNew.every(
+      (p) => p.constructionStatus === 'under-construction' || p.constructionStatus === 'new-booking'
+    )
+  );
+
+  const ready = filterProperties(
+    all,
+    createEmptyFilters({ intent: 'buy', constructionStatuses: ['ready-to-move'] })
+  );
+  assert.ok(ready.length >= 5);
+  assert.ok(ready.every((p) => p.constructionStatus === 'ready-to-move'));
+
+  assert.equal(CONSTRUCTION_STATUS_LABELS['ready-to-move'], 'Ready to Move');
+  assert.equal(CONSTRUCTION_STATUS_LABELS['under-construction'], 'Under Construction');
+  assert.equal(CONSTRUCTION_STATUS_LABELS['new-booking'], 'New Launch');
+  assert.equal(CONSTRUCTION_STATUS_LABELS['resale'], 'Resale');
+
+  for (const p of all) {
+    assert.equal('projectId' in p, false, `Unexpected projectId on ${p.id}`);
+    assert.equal('projectName' in p, false, `Unexpected projectName on ${p.id}`);
+  }
+
+  const suggestions = getLocationSuggestions('aranya');
+  assert.equal(suggestions.length, 0);
 });

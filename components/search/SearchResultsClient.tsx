@@ -16,6 +16,7 @@ import type {
   PostedByType,
   PropertyCategory,
   PropertySubtype,
+  TenantPreference,
   TransactionIntent,
 } from '@/types/property';
 import type { SearchFilters, SortOption } from '@/types/search';
@@ -28,25 +29,53 @@ import {
 import {
   buildSearchHeading,
   buildSearchParams,
+  CONSTRUCTION_STATUS_LABELS,
   parseSearchParams,
 } from '@/lib/search/search-engine';
 import { formatIndianShort } from '@/lib/format/currency';
 import { SUBTYPE_OPTIONS_BY_CATEGORY } from '@/components/search/PropertySearch';
 import { PropertyCard } from '@/components/property/PropertyCard';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { MarketSafetyBanners } from '@/components/ui/MarketSafetyBanners';
+import { TENANT_PREFERENCE_LABELS } from '@/lib/embeds/url-converters';
 import { cn } from '@/lib/utils';
 
 const ALL_CITIES = getAllCities();
 
-export function SearchResultsClient() {
+export interface SearchResultsClientProps {
+  /** Base route for updating URL query parameters (defaults to '/properties'). */
+  basePath?: string;
+  /** Default scope filters applied when absent from the URL query string (e.g. /buy, /rent, /commercial, /industrial). */
+  defaultFilters?: Pick<Partial<SearchFilters>, 'intent' | 'category'>;
+  /** Omit outer container, breadcrumbs, and safety banner when embedded inside a category landing hub. */
+  embedded?: boolean;
+  /** Optional section heading when embedded inside a hub that already renders an H1. */
+  headingOverride?: string;
+  /** Optional subheading override when embedded. */
+  subheadingOverride?: string;
+}
+
+export function SearchResultsClient({
+  basePath = '/properties',
+  defaultFilters,
+  embedded = false,
+  headingOverride,
+  subheadingOverride,
+}: SearchResultsClientProps = {}) {
   const router = useRouter();
   const urlSearchParams = useSearchParams();
   const urlString = urlSearchParams.toString();
+  const defaultIntent = defaultFilters?.intent;
+  const defaultCategory = defaultFilters?.category;
 
-  const filters = useMemo(
-    () => parseSearchParams(new URLSearchParams(urlString)),
-    [urlString]
-  );
+  const filters = useMemo(() => {
+    const parsed = parseSearchParams(new URLSearchParams(urlString));
+    return {
+      ...parsed,
+      intent: parsed.intent ?? defaultIntent,
+      category: parsed.category ?? defaultCategory,
+    };
+  }, [urlString, defaultIntent, defaultCategory]);
 
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
@@ -96,8 +125,32 @@ export function SearchResultsClient() {
       ...patch,
       page: resetPage ? 1 : (patch.page ?? filters.page),
     };
-    const qs = buildSearchParams(next).toString();
-    router.push(qs ? `/properties?${qs}` : '/properties', { scroll: false });
+
+    const intentScopeBroken =
+      defaultIntent !== undefined &&
+      Object.prototype.hasOwnProperty.call(patch, 'intent') &&
+      next.intent !== defaultIntent;
+    const categoryScopeBroken =
+      defaultCategory !== undefined &&
+      Object.prototype.hasOwnProperty.call(patch, 'category') &&
+      next.category !== defaultCategory;
+
+    if (intentScopeBroken || categoryScopeBroken) {
+      const qs = buildSearchParams(next).toString();
+      router.push(qs ? `/properties?${qs}` : '/properties', { scroll: false });
+      return;
+    }
+
+    const paramsForUrl: Partial<SearchFilters> = { ...next };
+    if (defaultIntent !== undefined && paramsForUrl.intent === defaultIntent) {
+      delete paramsForUrl.intent;
+    }
+    if (defaultCategory !== undefined && paramsForUrl.category === defaultCategory) {
+      delete paramsForUrl.category;
+    }
+
+    const qs = buildSearchParams(paramsForUrl).toString();
+    router.push(qs ? `${basePath}?${qs}` : basePath, { scroll: false });
   };
 
   const toggleArrayValue = <T,>(arr: T[], value: T): T[] =>
@@ -183,7 +236,7 @@ export function SearchResultsClient() {
   filters.constructionStatuses.forEach((st) => {
     activeChips.push({
       id: `cs-${st}`,
-      label: st.replace(/-/g, ' '),
+      label: CONSTRUCTION_STATUS_LABELS[st] ?? st.replace(/-/g, ' '),
       onRemove: () =>
         applyFilters({ constructionStatuses: filters.constructionStatuses.filter((x) => x !== st) }),
     });
@@ -209,10 +262,33 @@ export function SearchResultsClient() {
       onRemove: () => applyFilters({ gidcOnly: false }),
     });
   }
+  if (filters.zeroBrokerageOnly) {
+    activeChips.push({
+      id: 'zeroBrokerage',
+      label: 'Zero Brokerage',
+      onRemove: () => applyFilters({ zeroBrokerageOnly: false }),
+    });
+  }
+  filters.tenantPreferences.forEach((tp) => {
+    activeChips.push({
+      id: `tp-${tp}`,
+      label: TENANT_PREFERENCE_LABELS[tp],
+      onRemove: () =>
+        applyFilters({
+          tenantPreferences: filters.tenantPreferences.filter((x) => x !== tp),
+        }),
+    });
+  });
 
   const clearAll = () => {
-    router.push('/properties', { scroll: false });
+    router.push(basePath, { scroll: false });
   };
+
+  const hasExtraFilters = activeChips.some(
+    (c) =>
+      !(defaultIntent !== undefined && c.id === 'intent') &&
+      !(defaultCategory !== undefined && c.id === 'category')
+  );
 
   const isRentMode = filters.intent === 'rent' || filters.intent === 'lease';
 
@@ -481,6 +557,48 @@ export function SearchResultsClient() {
         </label>
       )}
 
+      {/* Zero Brokerage filter */}
+      <label className="flex cursor-pointer items-center gap-2.5 rounded-lg border border-[#B9E2CE] bg-[#EAF7F1] px-3 py-2.5 text-xs font-bold text-[#0F5132]">
+        <input
+          type="checkbox"
+          checked={Boolean(filters.zeroBrokerageOnly)}
+          onChange={() => applyFilters({ zeroBrokerageOnly: !filters.zeroBrokerageOnly })}
+          className="h-4 w-4 rounded border-[#0F5132] text-[#0F5132]"
+        />
+        <span>Zero Brokerage Only</span>
+      </label>
+
+      {/* Tenant Preference (Rent / PG) */}
+      {(isRentMode || filters.subtypes.includes('pg')) && (
+        <div>
+          <p className="text-xs font-semibold text-[#142238] mb-2">Available for (Rent / PG)</p>
+          <div className="flex flex-wrap gap-1.5">
+            {(['boys-only', 'girls-only', 'family-only', 'students-only'] as TenantPreference[]).map((tp) => {
+              const active = filters.tenantPreferences.includes(tp);
+              return (
+                <button
+                  key={tp}
+                  type="button"
+                  onClick={() =>
+                    applyFilters({
+                      tenantPreferences: toggleArrayValue(filters.tenantPreferences, tp),
+                    })
+                  }
+                  className={cn(
+                    'rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors',
+                    active
+                      ? 'border-[#142238] bg-[#142238] text-white'
+                      : 'border-[#E1E7EF] bg-white text-[#263445] hover:bg-[#F5F7FA]'
+                  )}
+                >
+                  {TENANT_PREFERENCE_LABELS[tp]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Construction status */}
       {(!activeCategory || activeCategory === 'residential' || activeCategory === 'commercial') && (
         <div>
@@ -488,12 +606,12 @@ export function SearchResultsClient() {
           <div className="space-y-1.5">
             {(
               [
-                ['ready-to-move', 'Ready to Move'],
-                ['under-construction', 'Under Construction'],
-                ['new-booking', 'New Booking'],
-                ['resale', 'Resale'],
-              ] as [ConstructionStatus, string][]
-            ).map(([val, label]) => (
+                'ready-to-move',
+                'under-construction',
+                'new-booking',
+                'resale',
+              ] as ConstructionStatus[]
+            ).map((val) => (
               <label key={val} className="flex cursor-pointer items-center gap-2 text-sm text-[#263445]">
                 <input
                   type="checkbox"
@@ -505,7 +623,7 @@ export function SearchResultsClient() {
                   }
                   className="h-4 w-4 rounded border-[#CBD5E1] text-[#246BFD]"
                 />
-                <span>{label}</span>
+                <span>{CONSTRUCTION_STATUS_LABELS[val]}</span>
               </label>
             ))}
           </div>
@@ -549,8 +667,7 @@ export function SearchResultsClient() {
           {(
             [
               ['owner', 'Owner'],
-              ['builder', 'Builder'],
-              ['dealer', 'Dealer / Agent'],
+              ['dealer', 'Dealer'],
             ] as [PostedByType, string][]
           ).map(([val, label]) => (
             <label key={val} className="flex cursor-pointer items-center gap-2 text-sm text-[#263445]">
@@ -568,7 +685,7 @@ export function SearchResultsClient() {
         </div>
       </div>
 
-      {activeChips.length > 0 && (
+      {hasExtraFilters && (
         <button
           type="button"
           onClick={clearAll}
@@ -580,25 +697,43 @@ export function SearchResultsClient() {
     </div>
   );
 
-  return (
-    <div className="container-page py-4 pb-16">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', href: '/' },
-          { label: 'Properties', href: '/properties' },
-          ...(selectedCity ? [{ label: selectedCity.name, href: `/locations/${selectedCity.slug}` }] : []),
-          ...(selectedLocality ? [{ label: selectedLocality.name }] : []),
-        ]}
-      />
+  const displayHeading = headingOverride ?? heading;
+  const displaySubheading = subheadingOverride
+    ? `${results.total} sample ${results.total === 1 ? 'listing' : 'listings'} found · ${subheadingOverride}`
+    : `${results.total} sample ${results.total === 1 ? 'listing' : 'listings'} found · Illustrative demo data`;
+
+  const bodyContent = (
+    <>
+      {!embedded && (
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Properties', href: '/properties' },
+            ...(selectedCity ? [{ label: selectedCity.name, href: `/locations/${selectedCity.slug}` }] : []),
+            ...(selectedLocality ? [{ label: selectedLocality.name }] : []),
+          ]}
+        />
+      )}
 
       {/* Page Heading & Toolbar */}
-      <div className="mt-2 flex flex-col gap-4 border-b border-[#E1E7EF] pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div
+        className={cn(
+          'flex flex-col gap-4 border-b border-[#E1E7EF] pb-5 lg:flex-row lg:items-end lg:justify-between',
+          !embedded && 'mt-2'
+        )}
+      >
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#142238]">
-            {heading}
-          </h1>
+          {embedded ? (
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#142238]">
+              {displayHeading}
+            </h2>
+          ) : (
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#142238]">
+              {displayHeading}
+            </h1>
+          )}
           <p className="mt-1 text-sm text-[#667386] tabular-nums">
-            {results.total} sample {results.total === 1 ? 'listing' : 'listings'} found · Illustrative demo data
+            {displaySubheading}
           </p>
         </div>
 
@@ -682,13 +817,15 @@ export function SearchResultsClient() {
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           ))}
-          <button
-            type="button"
-            onClick={clearAll}
-            className="px-2 py-1 text-xs font-semibold text-[#667386] hover:text-[#142238] underline underline-offset-2"
-          >
-            Clear all
-          </button>
+          {hasExtraFilters && (
+            <button
+              type="button"
+              onClick={clearAll}
+              className="px-2 py-1 text-xs font-semibold text-[#667386] hover:text-[#142238] underline underline-offset-2"
+            >
+              Clear all
+            </button>
+          )}
         </div>
       )}
 
@@ -701,7 +838,7 @@ export function SearchResultsClient() {
         >
           <div className="mb-4 flex items-center justify-between border-b border-[#EEF2F7] pb-3">
             <h2 className="text-sm font-bold text-[#142238]">Filters</h2>
-            {activeChips.length > 0 && (
+            {hasExtraFilters && (
               <button
                 type="button"
                 onClick={clearAll}
@@ -855,6 +992,17 @@ export function SearchResultsClient() {
           </div>
         </div>
       )}
-    </div>
+    </>
+  );
+
+  if (embedded) {
+    return <section aria-label={displayHeading}>{bodyContent}</section>;
+  }
+
+  return (
+    <>
+      <MarketSafetyBanners mode={isRentMode ? 'rent' : 'buy'} />
+      <div className="container-page py-4 pb-16">{bodyContent}</div>
+    </>
   );
 }

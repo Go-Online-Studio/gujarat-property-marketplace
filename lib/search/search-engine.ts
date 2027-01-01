@@ -5,12 +5,20 @@ import type {
   PropertyCategory,
   PropertyRecord,
   PropertySubtype,
+  TenantPreference,
   TransactionIntent,
 } from '@/types/property';
 import type { SearchFilters, SortOption } from '@/types/search';
 import { getPrimaryAreaSqFt } from '@/lib/format/area';
 
 export const DEFAULT_PAGE_SIZE = 9;
+
+export const CONSTRUCTION_STATUS_LABELS: Record<ConstructionStatus, string> = {
+  'ready-to-move': 'Ready to Move',
+  'under-construction': 'Under Construction',
+  'new-booking': 'New Launch',
+  'resale': 'Resale',
+};
 
 export function createEmptyFilters(overrides?: Partial<SearchFilters>): SearchFilters {
   return {
@@ -20,6 +28,7 @@ export function createEmptyFilters(overrides?: Partial<SearchFilters>): SearchFi
     furnishing: [],
     postedBy: [],
     amenities: [],
+    tenantPreferences: [],
     sort: 'recommended',
     page: 1,
     pageSize: DEFAULT_PAGE_SIZE,
@@ -100,6 +109,8 @@ export function parseSearchParams(
     postedBy: splitParam(get('postedBy')) as PostedByType[],
     amenities: splitParam(get('amenities')),
     gidcOnly: strParam(get('gidc')) === 'true',
+    zeroBrokerageOnly: strParam(get('zeroBrokerage')) === 'true',
+    tenantPreferences: splitParam(get('tenant')) as TenantPreference[],
     sort,
     page: pageNum,
     pageSize: DEFAULT_PAGE_SIZE,
@@ -129,6 +140,10 @@ export function buildSearchParams(filters: Partial<SearchFilters>): URLSearchPar
   if (filters.postedBy && filters.postedBy.length > 0) params.set('postedBy', filters.postedBy.join(','));
   if (filters.amenities && filters.amenities.length > 0) params.set('amenities', filters.amenities.join(','));
   if (filters.gidcOnly) params.set('gidc', 'true');
+  if (filters.zeroBrokerageOnly) params.set('zeroBrokerage', 'true');
+  if (filters.tenantPreferences && filters.tenantPreferences.length > 0) {
+    params.set('tenant', filters.tenantPreferences.join(','));
+  }
   if (filters.sort && filters.sort !== 'recommended') params.set('sort', filters.sort);
   if (filters.page && filters.page > 1) params.set('page', String(filters.page));
   return params;
@@ -171,7 +186,6 @@ export function filterProperties(properties: PropertyRecord[], filters: SearchFi
         p.subLocality ?? '',
         p.subtypeLabel,
         p.category,
-        p.projectName ?? '',
         p.industrial?.estateName ?? '',
       ]
         .join(' ')
@@ -222,6 +236,16 @@ export function filterProperties(properties: PropertyRecord[], filters: SearchFi
     if (filters.gidcOnly) {
       const status = p.industrial?.gidcStatus ?? p.land?.gidcStatus;
       if (status !== 'GIDC') return false;
+    }
+
+    if (filters.zeroBrokerageOnly && !p.zeroBrokerage) {
+      return false;
+    }
+
+    if (filters.tenantPreferences.length > 0) {
+      const prefs = p.residential?.tenantPreference ?? [];
+      const matchesTenant = filters.tenantPreferences.some((tp) => prefs.includes(tp));
+      if (!matchesTenant) return false;
     }
 
     if (filters.amenities.length > 0) {
@@ -282,7 +306,12 @@ export function buildSearchHeading(
     industrial: 'industrial properties',
     land: 'plots & land',
   };
-  const noun = filters.category ? categoryMap[filters.category] : 'properties';
+  const isPgOnly = filters.subtypes.length === 1 && filters.subtypes[0] === 'pg';
+  const noun = isPgOnly
+    ? 'PG & student rooms'
+    : filters.category
+      ? categoryMap[filters.category]
+      : 'properties';
 
   const intentPart =
     filters.intent === 'buy'

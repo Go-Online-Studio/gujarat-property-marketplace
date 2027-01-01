@@ -6,13 +6,11 @@ import { ArrowRight } from 'lucide-react';
 import {
   getAllCities,
   getCityBySlug,
-  getInsightByCity,
   getPropertiesByCity,
 } from '@/lib/data/repositories';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { PropertySearch } from '@/components/search/PropertySearch';
 import { PropertyCard } from '@/components/property/PropertyCard';
-import { PriceTrendChart } from '@/components/location/PriceTrendChart';
 
 export function generateStaticParams() {
   return getAllCities().map((c) => ({ city: c.slug }));
@@ -42,7 +40,6 @@ export default async function CityPage({
   if (!cityRecord) notFound();
 
   const properties = getPropertiesByCity(cityRecord.slug);
-  const insight = getInsightByCity(cityRecord.slug);
   const otherCities = getAllCities().filter((c) => c.slug !== cityRecord.slug).slice(0, 6);
 
   return (
@@ -152,42 +149,6 @@ export default async function CityPage({
           </div>
         )}
       </section>
-
-      {/* Illustrative Market Snapshot */}
-      {insight && (
-        <section className="mt-12 space-y-6">
-          <PriceTrendChart insight={insight} />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-[#E1E7EF] bg-white p-5">
-              <h3 className="text-sm font-bold text-[#142238]">Indicative ranges (demo)</h3>
-              <dl className="mt-3 space-y-2 text-xs">
-                {insight.indicativeRanges.map((r) => (
-                  <div key={r.label} className="flex justify-between gap-2 border-b border-[#EEF2F7] pb-2">
-                    <dt className="text-[#667386]">{r.label}</dt>
-                    <dd className="font-semibold text-[#142238] tabular-nums text-right">{r.range}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="rounded-xl border border-[#E1E7EF] bg-white p-5">
-              <h3 className="text-sm font-bold text-[#142238]">Connectivity notes</h3>
-              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#667386]">
-                {insight.connectivity.map((c) => (
-                  <li key={c}>• {c}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-xl border border-[#E1E7EF] bg-white p-5">
-              <h3 className="text-sm font-bold text-[#142238]">Buyer considerations</h3>
-              <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#667386]">
-                {insight.considerations.map((c) => (
-                  <li key={c}>• {c}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Other Gujarat cities */}
       <section className="mt-12 border-t border-[#E1E7EF] pt-8">

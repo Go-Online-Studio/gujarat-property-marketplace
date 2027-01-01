@@ -26,18 +26,18 @@ export const metadata: Metadata = {
     template: '%s | Kshetra',
   },
   description:
-    'Discover residential homes, commercial spaces, industrial warehouses, plots, and new projects across Vadodara, Ahmedabad, Surat, Rajkot, and Gujarat.',
+    'Discover residential homes, commercial spaces, industrial warehouses, and plots across Vadodara, Ahmedabad, Surat, Rajkot, and Gujarat.',
   openGraph: {
     title: 'Kshetra — Gujarat Property Marketplace',
     description:
-      'Search-first Gujarat property marketplace prototype covering buying, renting, commercial, industrial, projects, and practical calculators.',
+      'Search-first Gujarat property marketplace prototype covering buying, renting, commercial, industrial, and practical calculators.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Kshetra — Gujarat Property Marketplace',
     description:
-      'Search-first Gujarat property marketplace prototype covering buying, renting, commercial, industrial, projects, and practical calculators.',
+      'Search-first Gujarat property marketplace prototype covering buying, renting, commercial, industrial, and practical calculators.',
   },
 };
 

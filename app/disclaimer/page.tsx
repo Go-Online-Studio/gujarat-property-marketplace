@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/config/site';
 
 export const metadata: Metadata = {
   title: 'Data & Property Disclaimer',
-  description: 'Important disclaimers regarding sample listings, illustrative charts, Gujarat documentation, and calculator outputs.',
+  description: 'Important disclaimers regarding sample listings, Gujarat documentation, and calculator outputs.',
 };
 
 export default function DisclaimerPage() {
@@ -19,8 +19,7 @@ export default function DisclaimerPage() {
         </h1>
         <p>{siteConfig.demoDisclosureLong}</p>
         <ul className="space-y-2.5 list-disc pl-5 text-[#263445]">
-          <li>Photographs displayed across listings and projects are illustrative architectural images and do not depict actual properties for sale or lease.</li>
-          <li>Price trend charts and indicative ranges are fictional sample series created for layout demonstration only.</li>
+          <li>Photographs displayed across listings are illustrative architectural images and do not depict actual properties for sale or lease.</li>
           <li>GujRERA, 7/12, 8A, Property Card, NA permission, BU permission, and GIDC disclosures are not independently verified by this platform.</li>
           <li>Bigha / Vigha land area definitions differ across Gujarat districts; verify official revenue records in square metres or hectares.</li>
           <li>Stamp duty and registration rates in the Purchase Cost Estimator are editable assumptions, not guaranteed current statutory rates.</li>

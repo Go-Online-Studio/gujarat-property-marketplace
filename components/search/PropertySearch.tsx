@@ -18,7 +18,7 @@ import type {
 } from '@/types/property';
 import type { SearchTabKey } from '@/types/search';
 import { getLocationSuggestions, type LocationSuggestion } from '@/lib/data/repositories';
-import { buildSearchParams } from '@/lib/search/search-engine';
+import { buildSearchParams, CONSTRUCTION_STATUS_LABELS } from '@/lib/search/search-engine';
 import { usePreferences } from '@/components/providers/PreferencesProvider';
 import { cn } from '@/lib/utils';
 
@@ -34,7 +34,8 @@ export const SUBTYPE_OPTIONS_BY_CATEGORY: Record<
     { value: 'duplex', label: 'Duplex' },
     { value: 'penthouse', label: 'Penthouse' },
     { value: 'studio', label: '1 RK / Studio' },
-    { value: 'builder-floor', label: 'Builder Floor' },
+    { value: 'pg', label: 'PG / Paying Guest' },
+    { value: 'independent-floor', label: 'Independent Floor' },
   ],
   commercial: [
     { value: 'office', label: 'Office Space' },
@@ -85,7 +86,6 @@ const TAB_CONFIG: {
 }[] = [
   { key: 'buy', label: 'Buy', intent: 'buy', category: 'residential', placeholder: 'Search city, locality (e.g. Gotri, Ahmedabad)...' },
   { key: 'rent', label: 'Rent', intent: 'rent', category: 'residential', placeholder: 'Search rental locality or city...' },
-  { key: 'projects', label: 'New Projects', intent: 'buy', category: 'residential', placeholder: 'Search new projects or Gujarat cities...' },
   { key: 'commercial', label: 'Commercial', intent: 'buy', category: 'commercial', placeholder: 'Search offices, showrooms, SG Highway...' },
   { key: 'industrial', label: 'Industrial', intent: 'buy', category: 'industrial', placeholder: 'Search GIDC estates, Makarpura, Changodar...' },
   { key: 'land', label: 'Plots / Land', intent: 'buy', category: 'land', placeholder: 'Search residential or industrial plots...' },
@@ -260,15 +260,6 @@ export function PropertySearch({
     e?.preventDefault();
     setOpenPopover(null);
 
-    if (activeTab === 'projects') {
-      const pParams = new URLSearchParams();
-      if (selectedCity) pParams.set('city', selectedCity);
-      if (inputText.trim() && !selectedCity) pParams.set('q', inputText.trim());
-      const qs = pParams.toString();
-      router.push(qs ? `/projects?${qs}` : '/projects');
-      return;
-    }
-
     const params = buildSearchParams({
       intent,
       category,
@@ -361,8 +352,7 @@ export function PropertySearch({
       <form onSubmit={handleSubmit} className={cn(compact ? 'space-y-3' : 'p-4 sm:p-5 space-y-3.5')}>
         <div className="flex flex-col md:flex-row md:items-stretch rounded-xl border border-[#CBD5E1] bg-white focus-within:border-[#246BFD] focus-within:ring-2 focus-within:ring-[#246BFD]/15">
           {/* Category / Property Type Selector */}
-          {activeTab !== 'projects' && (
-            <div className="relative md:w-[195px] shrink-0 border-b md:border-b-0 md:border-r border-[#E1E7EF]">
+          <div className="relative md:w-[195px] shrink-0 border-b md:border-b-0 md:border-r border-[#E1E7EF]">
               <button
                 type="button"
                 aria-expanded={openPopover === 'type'}
@@ -424,8 +414,7 @@ export function PropertySearch({
                   </div>
                 </div>
               )}
-            </div>
-          )}
+          </div>
 
           {/* Search Input & Autocomplete */}
           <div className="relative flex flex-1 items-center min-w-0">
@@ -433,7 +422,7 @@ export function PropertySearch({
             <input
               type="text"
               value={inputText}
-              aria-label="Search Gujarat city, locality, or project"
+              aria-label="Search Gujarat city, locality, or landmark"
               onFocus={() => setOpenPopover('suggestions')}
               onChange={(e) => {
                 setInputText(e.target.value);
@@ -522,8 +511,7 @@ export function PropertySearch({
         </div>
 
         {/* Category-Aware Filter Row */}
-        {activeTab !== 'projects' && (
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
             {/* Commercial / Industrial Intent Switch */}
             {(category === 'commercial' || category === 'industrial') && (
               <div className="inline-flex rounded-lg border border-[#E1E7EF] bg-[#F5F7FA] p-0.5">
@@ -677,12 +665,12 @@ export function PropertySearch({
                   <div className="absolute left-0 top-full z-40 mt-2 w-60 rounded-xl border border-[#CBD5E1] bg-white p-3 shadow-xl space-y-1.5">
                     {(
                       [
-                        ['ready-to-move', 'Ready to Move'],
-                        ['under-construction', 'Under Construction'],
-                        ['new-booking', 'New Booking'],
-                        ['resale', 'Resale'],
-                      ] as [ConstructionStatus, string][]
-                    ).map(([val, label]) => (
+                        'ready-to-move',
+                        'under-construction',
+                        'new-booking',
+                        'resale',
+                      ] as ConstructionStatus[]
+                    ).map((val) => (
                       <label
                         key={val}
                         className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-[#263445] hover:bg-[#F5F7FA]"
@@ -693,7 +681,7 @@ export function PropertySearch({
                           onChange={() => toggleStatus(val)}
                           className="h-4 w-4 rounded border-[#CBD5E1] text-[#246BFD]"
                         />
-                        <span>{label}</span>
+                        <span>{CONSTRUCTION_STATUS_LABELS[val]}</span>
                       </label>
                     ))}
                   </div>
@@ -740,8 +728,7 @@ export function PropertySearch({
                   {(
                     [
                       ['owner', 'Owner'],
-                      ['builder', 'Builder'],
-                      ['dealer', 'Dealer / Agent'],
+                      ['dealer', 'Dealer'],
                     ] as [PostedByType, string][]
                   ).map(([val, label]) => (
                     <label
@@ -761,7 +748,6 @@ export function PropertySearch({
               )}
             </div>
           </div>
-        )}
       </form>
     </div>
   );

@@ -38,13 +38,13 @@ export const sellEnquirySchema = enquirySchema.extend({
 
 export type SellEnquiryFormData = z.input<typeof sellEnquirySchema>;
 
-export const partnerEnquirySchema = enquirySchema.extend({
-  businessType: z.enum(['agent', 'dealer', 'builder', 'developer', 'channel-partner']),
+export const roleEnquirySchema = enquirySchema.extend({
+  role: z.enum(['buyer', 'owner', 'dealer']),
   companyName: z.string().trim().optional(),
   city: z.string().trim().min(2, 'Please enter your operating city.'),
 });
 
-export type PartnerEnquiryFormData = z.input<typeof partnerEnquirySchema>;
+export type RoleEnquiryFormData = z.input<typeof roleEnquirySchema>;
 
 /**
  * Replaceable frontend-only submission adapter.

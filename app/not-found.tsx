@@ -9,7 +9,7 @@ export default function NotFound() {
         Page or property not found
       </h1>
       <p className="mt-2 max-w-md text-sm text-[#667386]">
-        The listing, project, or Gujarat location you requested does not exist in this demo dataset.
+        The listing or Gujarat location you requested does not exist in this demo dataset.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link

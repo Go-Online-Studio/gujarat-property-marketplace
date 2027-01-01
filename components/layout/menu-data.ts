@@ -5,7 +5,7 @@ export interface MegaMenuLink {
 }
 
 export interface MegaMenuSection {
-  id: 'buyers' | 'tenants' | 'owners' | 'partners' | 'tools';
+  id: 'buyers' | 'tenants' | 'owners' | 'dealers' | 'tools';
   label: string;
   leftTitle: string;
   leftLinks: MegaMenuLink[];
@@ -33,9 +33,10 @@ export const MEGA_MENUS: MegaMenuSection[] = [
       { label: 'Residential Plots / Land', href: '/properties?intent=buy&category=land&type=residential-plot' },
       { label: 'Commercial Property', href: '/commercial' },
       { label: 'Industrial Property', href: '/industrial' },
-      { label: 'New Launch Projects', href: '/projects' },
       { label: 'Ready-to-Move Homes', href: '/properties?intent=buy&category=residential&status=ready-to-move' },
+      { label: 'Under Construction & New Launch', href: '/properties?intent=buy&status=under-construction,new-booking' },
       { label: 'Resale Properties', href: '/properties?intent=buy&category=residential&status=resale' },
+      { label: 'Zero-Brokerage Listings', href: '/properties?intent=buy&zeroBrokerage=true' },
     ],
     middleTitle: 'Popular Gujarat markets',
     middleGroups: [
@@ -63,7 +64,7 @@ export const MEGA_MENUS: MegaMenuSection[] = [
     featured: {
       kicker: 'Buyer tools',
       title: 'Plan before you shortlist',
-      body: 'Estimate monthly EMI, compare carpet areas across listings, and review illustrative locality snapshots.',
+      body: 'Estimate monthly EMI, compare carpet areas across listings, and check upfront purchase costs.',
       links: [
         { label: 'Home Loan EMI Calculator', href: '/tools/emi-calculator' },
         { label: 'Compare Properties', href: '/compare' },
@@ -80,9 +81,10 @@ export const MEGA_MENUS: MegaMenuSection[] = [
     leftLinks: [
       { label: 'Rent a Home', href: '/rent' },
       { label: 'Rent an Apartment / Flat', href: '/properties?intent=rent&category=residential&type=apartment' },
+      { label: 'Boys PG / Student Rooms', href: '/properties?intent=rent&category=residential&type=pg&tenant=boys-only' },
+      { label: 'Girls PG / Student Rooms', href: '/properties?intent=rent&category=residential&type=pg&tenant=girls-only' },
       { label: 'Row House / Studio', href: '/properties?intent=rent&category=residential&type=row-house,studio' },
       { label: 'Furnished Properties', href: '/properties?intent=rent&furnishing=furnished' },
-      { label: 'Semi-Furnished Properties', href: '/properties?intent=rent&furnishing=semi-furnished' },
       { label: 'Commercial Space for Rent', href: '/properties?intent=rent&category=commercial' },
       { label: 'Warehouses & Industrial Lease', href: '/properties?intent=lease&category=industrial' },
     ],
@@ -101,8 +103,9 @@ export const MEGA_MENUS: MegaMenuSection[] = [
       {
         heading: 'Quick filters',
         links: [
+          { label: 'Zero-Brokerage Rentals', href: '/properties?intent=rent&zeroBrokerage=true' },
+          { label: 'Family Rentals', href: '/properties?intent=rent&tenant=family-only' },
           { label: 'Under ₹30,000 / month', href: '/properties?intent=rent&maxPrice=30000' },
-          { label: 'Owner Listings', href: '/properties?intent=rent&postedBy=owner' },
           { label: 'Office Suites', href: '/properties?intent=rent&category=commercial&type=office' },
         ],
       },
@@ -125,11 +128,11 @@ export const MEGA_MENUS: MegaMenuSection[] = [
     label: 'For Owners',
     leftTitle: 'Owner enquiry options',
     leftLinks: [
-      { label: 'Sell a Property', href: '/sell?intent=sell' },
-      { label: 'Rent Out a Property', href: '/sell?intent=rent' },
-      { label: 'Residential Enquiry', href: '/sell?category=residential' },
-      { label: 'Commercial Enquiry', href: '/sell?category=commercial' },
-      { label: 'Industrial / Shed Enquiry', href: '/sell?category=industrial' },
+      { label: 'Sell a Property (Owner)', href: '/sell?role=owner&intent=sell' },
+      { label: 'Rent Out / Post PG', href: '/sell?role=owner&intent=rent' },
+      { label: 'Dealer Listing Intake', href: '/sell?role=dealer' },
+      { label: 'Commercial / Industrial Intake', href: '/sell?role=owner&category=commercial' },
+      { label: 'Main Admin Console', href: '/admin' },
     ],
     middleTitle: 'Before you enquire',
     middleGroups: [
@@ -161,24 +164,25 @@ export const MEGA_MENUS: MegaMenuSection[] = [
     },
   },
   {
-    id: 'partners',
-    label: 'For Partners',
-    leftTitle: 'Dealers & developers',
+    id: 'dealers',
+    label: 'For Dealers',
+    leftTitle: 'Dealer listing & enquiries',
     leftLinks: [
-      { label: 'Agent / Dealer Enquiry', href: '/contact?topic=dealer' },
-      { label: 'Builder / Developer Enquiry', href: '/contact?topic=builder' },
-      { label: 'Project Showcase Enquiry', href: '/contact?topic=project' },
-      { label: 'Commercial Inventory Enquiry', href: '/contact?topic=commercial' },
-      { label: 'Industrial Inventory Enquiry', href: '/contact?topic=industrial' },
+      { label: 'Post Listing as Dealer', href: '/sell?role=dealer' },
+      { label: 'Residential Inventory Intake', href: '/sell?role=dealer&category=residential' },
+      { label: 'Commercial Inventory Intake', href: '/sell?role=dealer&category=commercial' },
+      { label: 'Industrial Inventory Intake', href: '/sell?role=dealer&category=industrial' },
+      { label: 'Dealer Contact Enquiry', href: '/contact?topic=dealer' },
+      { label: 'Main Admin Console', href: '/admin' },
     ],
     middleTitle: 'Explore directories',
     middleGroups: [
       {
-        heading: 'Project showcase',
+        heading: 'Browse by status',
         links: [
-          { label: 'All Demo Projects', href: '/projects' },
-          { label: 'Residential Launches', href: '/projects?category=residential' },
-          { label: 'Commercial Projects', href: '/projects?category=commercial' },
+          { label: 'Ready to Move', href: '/properties?intent=buy&status=ready-to-move' },
+          { label: 'Under Construction', href: '/properties?intent=buy&status=under-construction' },
+          { label: 'New Launch Listings', href: '/properties?intent=buy&status=new-booking' },
         ],
       },
       {
@@ -191,14 +195,15 @@ export const MEGA_MENUS: MegaMenuSection[] = [
       },
     ],
     featured: {
-      kicker: 'Partner enquiries',
-      title: 'Collaborate on Gujarat inventory',
-      body: 'Share details about residential projects, commercial towers, or GIDC industrial properties. No partner portal or login exists in this phase.',
+      kicker: 'Equal placement · No tiers',
+      title: 'Manage Gujarat inventory fairly',
+      body: 'Buyers, owners, and dealers operate on one equal platform overseen by the Main Admin console — with no paid dealer tiers or verified badges.',
       links: [
+        { label: 'Open Main Admin Console', href: '/admin' },
         { label: 'About Kshetra', href: '/about' },
       ],
-      ctaLabel: 'Submit partner enquiry',
-      ctaHref: '/contact?topic=builder',
+      ctaLabel: 'Open dealer listing intake',
+      ctaHref: '/sell?role=dealer',
     },
   },
   {

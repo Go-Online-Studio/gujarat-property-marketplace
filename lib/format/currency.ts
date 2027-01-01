@@ -44,6 +44,9 @@ export function formatPropertyPrice(price: PropertyPrice, compact = false): stri
   if (price.frequency === 'month') {
     return `₹${numberFormatter.format(Math.round(price.amount))}/month`;
   }
+  if (price.frequency === 'bed') {
+    return `₹${numberFormatter.format(Math.round(price.amount))}/bed`;
+  }
   return formatIndianShort(price.amount, compact);
 }
 

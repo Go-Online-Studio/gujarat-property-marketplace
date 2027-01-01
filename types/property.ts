@@ -4,7 +4,7 @@ export type PropertyCategory = 'residential' | 'commercial' | 'industrial' | 'la
 
 export type PropertySubtype =
   | 'apartment'
-  | 'builder-floor'
+  | 'independent-floor'
   | 'studio'
   | 'independent-house'
   | 'villa'
@@ -23,7 +23,39 @@ export type PropertySubtype =
   | 'godown'
   | 'industrial-shed'
   | 'industrial-plot'
-  | 'industrial-building';
+  | 'industrial-building'
+  | 'pg';
+
+export type TenantPreference = 'boys-only' | 'girls-only' | 'family-only' | 'students-only' | 'working-professionals' | 'any';
+
+export type RoomType = 'private' | 'shared';
+
+export type NearbyLocationType =
+  | 'school'
+  | 'college'
+  | 'hospital'
+  | 'transit'
+  | 'highway'
+  | 'market'
+  | 'park'
+  | 'mall'
+  | 'industrial'
+  | 'airport';
+
+export interface NearbyLocation {
+  name: string;
+  distance: string;
+  type: NearbyLocationType;
+}
+
+export interface AdvertiserProfile {
+  name: string;
+  company?: string;
+  roleLabel: string;
+  localitiesServed?: string[];
+  propertiesListed?: number;
+  bio?: string;
+}
 
 export type ListingStatus = 'available' | 'under-offer' | 'coming-soon';
 
@@ -31,7 +63,9 @@ export type ConstructionStatus = 'ready-to-move' | 'under-construction' | 'new-b
 
 export type FurnishingStatus = 'unfurnished' | 'semi-furnished' | 'furnished' | 'bare-shell' | 'warm-shell';
 
-export type PostedByType = 'owner' | 'builder' | 'dealer';
+export type PostedByType = 'owner' | 'dealer';
+
+export type UserRole = 'buyer' | 'owner' | 'dealer' | 'admin';
 
 export type AreaUnit = 'sqft' | 'sqyd' | 'sqm' | 'acre' | 'guntha';
 
@@ -51,11 +85,12 @@ export interface PropertyArea {
 export interface PropertyPrice {
   amount?: number; // Total sale price in INR (for buy) or monthly rent in INR (for rent/lease)
   currency: 'INR';
-  frequency?: 'total' | 'month';
+  frequency?: 'total' | 'month' | 'bed';
   negotiable?: boolean;
   priceOnRequest?: boolean;
   maintenanceMonthly?: number;
   securityDeposit?: number;
+  depositLabel?: string;
   availableFrom?: string;
   leaseDuration?: string;
 }
@@ -77,6 +112,9 @@ export interface PropertyFloorPlan {
 export interface PropertyLegalInfo {
   reraStatus: 'registered-demo-note' | 'not-provided' | 'not-applicable';
   reraNote: string;
+  reraNumber?: string;
+  reraPhase?: string;
+  reraPortalUrl?: string;
   naStatus?: string;
   record712?: string;
   record8A?: string;
@@ -98,6 +136,8 @@ export interface ResidentialSpecs {
   facing?: string;
   kitchenType?: string;
   flooring?: string;
+  roomType?: RoomType;
+  tenantPreference?: TenantPreference[];
 }
 
 export interface CommercialSpecs {
@@ -162,9 +202,14 @@ export interface PropertyRecord {
   furnishing?: FurnishingStatus;
   postedByType: PostedByType;
   advertiserLabel: string;
-  projectId?: string;
-  projectName?: string;
+  advertiserProfile?: AdvertiserProfile;
+  zeroBrokerage?: boolean;
+  has3DFloorPlan?: boolean;
+  brochureUrl?: string;
+  brochureTitle?: string;
   highlights: string[];
+  furnishingItems?: string[];
+  nearbyLocations?: NearbyLocation[];
   amenities: Record<string, string[]>;
   residential?: ResidentialSpecs;
   commercial?: CommercialSpecs;
@@ -174,6 +219,10 @@ export interface PropertyRecord {
   media: {
     gallery: PropertyMediaItem[];
     floorPlans?: PropertyFloorPlan[];
+    youtubeVideos?: string[];
+    instagramVideos?: string[];
+    instagramVideoOrientations?: Record<string, 'vertical' | 'horizontal'>;
+    mapUrl?: string;
   };
   postedDate: string;
   updatedDate: string;

@@ -89,9 +89,9 @@ export function CarouselRail({
       </div>
 
       <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex gap-4 sm:gap-5">
+        <div className="flex items-stretch gap-4 sm:gap-5">
           {items.map((child, idx) => (
-            <div key={idx} className={slideClassName}>
+            <div key={idx} className={cn('flex flex-col', slideClassName)}>
               {child}
             </div>
           ))}

@@ -11,12 +11,25 @@ import {
   type EnquiryFormData,
 } from '@/lib/validation/enquiry';
 
+import { usePreferences } from '@/components/providers/PreferencesProvider';
+
+export interface EnquiryPropertyContext {
+  id: string;
+  title: string;
+  slug: string;
+  locality: string;
+  city: string;
+  roleLabel: string;
+}
+
 interface EnquiryFormProps {
   source: string;
   referenceId?: string;
   defaultMessage?: string;
   heading?: string;
   submitLabel?: string;
+  propertyContext?: EnquiryPropertyContext;
+  onEnquirySuccess?: () => void;
 }
 
 export function EnquiryForm({
@@ -25,10 +38,16 @@ export function EnquiryForm({
   defaultMessage = '',
   heading = 'Send an enquiry',
   submitLabel = 'Submit Demo Enquiry',
+  propertyContext,
+  onEnquirySuccess,
 }: EnquiryFormProps) {
+  const { markPropertyEnquired } = usePreferences();
+  const [enquirerType, setEnquirerType] = useState<'buyer' | 'dealer'>('buyer');
   const [confirmation, setConfirmation] = useState<{
     demoReference: string;
     message: string;
+    propertyTitle?: string;
+    propertyId?: string;
   } | null>(null);
 
   const {
@@ -48,8 +67,28 @@ export function EnquiryForm({
   });
 
   const onSubmit = async () => {
-    const res = await submitDemoEnquiry({ source, referenceId });
-    setConfirmation({ demoReference: res.demoReference, message: res.message });
+    const res = await submitDemoEnquiry({
+      source,
+      referenceId: propertyContext?.id ?? referenceId,
+    });
+    if (propertyContext) {
+      markPropertyEnquired({
+        propertyId: propertyContext.id,
+        propertyTitle: propertyContext.title,
+        propertySlug: propertyContext.slug,
+        locality: propertyContext.locality,
+        city: propertyContext.city,
+        roleLabel: propertyContext.roleLabel,
+        enquirerType,
+      });
+    }
+    setConfirmation({
+      demoReference: res.demoReference,
+      message: res.message,
+      propertyTitle: propertyContext?.title,
+      propertyId: propertyContext?.id,
+    });
+    onEnquirySuccess?.();
     reset({ name: '', phone: '', email: '', message: defaultMessage, consent: false });
   };
 
@@ -62,8 +101,20 @@ export function EnquiryForm({
         <div className="flex items-start gap-2.5">
           <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
           <div className="space-y-1.5">
-            <p className="text-sm font-bold">Enquiry recorded in demo ({confirmation.demoReference})</p>
-            <p className="text-xs leading-relaxed text-[#145B3E]">{confirmation.message}</p>
+            <p className="text-sm font-bold">
+              Enquiry recorded in demo ({confirmation.demoReference})
+            </p>
+            {confirmation.propertyTitle && (
+              <p className="text-xs font-semibold text-[#0F5132]">
+                Linked to: {confirmation.propertyTitle}{' '}
+                <span className="font-mono text-[11px] opacity-80">
+                  ({confirmation.propertyId})
+                </span>
+              </p>
+            )}
+            <p className="text-xs leading-relaxed text-[#145B3E]">
+              {confirmation.message}
+            </p>
             <button
               type="button"
               onClick={() => setConfirmation(null)}
@@ -82,6 +133,46 @@ export function EnquiryForm({
       {heading && (
         <h3 className="text-base font-bold text-[#142238]">{heading}</h3>
       )}
+
+      {propertyContext && (
+        <div className="rounded-lg border border-[#D8E2F0] bg-[#F8FAFC] px-3 py-2 text-[11px] text-[#526277]">
+          <p className="font-bold text-[#142238] truncate">
+            Property: {propertyContext.title}
+          </p>
+          <p className="truncate">
+            {propertyContext.locality}, {propertyContext.city} · ID:{' '}
+            <span className="font-mono">{propertyContext.id}</span>
+          </p>
+        </div>
+      )}
+
+      <div>
+        <span className="block text-xs font-semibold text-[#263445] mb-1.5">
+          You are *
+        </span>
+        <div className="grid grid-cols-2 gap-2">
+          {(['buyer', 'dealer'] as const).map((type) => (
+            <label
+              key={type}
+              className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                enquirerType === type
+                  ? 'border-[#246BFD] bg-[#EEF4FF] text-[#1857D6]'
+                  : 'border-[#CBD5E1] bg-white text-[#526277] hover:bg-[#F8FAFC]'
+              }`}
+            >
+              <input
+                type="radio"
+                name={`enq-type-${source}`}
+                value={type}
+                checked={enquirerType === type}
+                onChange={() => setEnquirerType(type)}
+                className="sr-only"
+              />
+              {type === 'buyer' ? 'Buyer' : 'Dealer'}
+            </label>
+          ))}
+        </div>
+      </div>
 
       <div>
         <label htmlFor={`enq-name-${source}`} className="block text-xs font-semibold text-[#263445] mb-1">

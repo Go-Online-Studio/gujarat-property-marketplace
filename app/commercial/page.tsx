@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getAllProperties } from '@/lib/data/repositories';
 import { CategoryLandingView } from '@/components/category/CategoryLandingView';
 
 export const metadata: Metadata = {
@@ -10,8 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function CommercialPage() {
-  const properties = getAllProperties().filter((p) => p.category === 'commercial');
-
   return (
     <CategoryLandingView
       breadcrumbLabel="Commercial"
@@ -20,6 +17,8 @@ export default function CommercialPage() {
       subtitle="Evaluate usable area, road frontage, floor plate, washrooms, fit-out condition, and power backup without residential clutter."
       heroImage="/images/commercial-office.jpg"
       searchTab="commercial"
+      basePath="/commercial"
+      defaultFilters={{ category: 'commercial' }}
       theme="commercial"
       quickLinks={[
         { label: 'Office Spaces', subtitle: 'Fitted & warm-shell suites', href: '/properties?category=commercial&type=office' },
@@ -27,9 +26,8 @@ export default function CommercialPage() {
         { label: 'Showrooms', subtitle: 'Double-height main-road frontage', href: '/properties?category=commercial&type=showroom' },
         { label: 'Commercial Buildings', subtitle: 'Standalone occupier blocks', href: '/properties?category=commercial&type=commercial-building' },
       ]}
-      properties={properties}
-      propertiesHeading="Commercial opportunities (demo)"
-      propertiesSubheading="Sale, rent, and lease office and retail samples across Gujarat business corridors."
+      propertiesHeading="Commercial properties across Gujarat"
+      propertiesSubheading="Illustrative demo data"
     />
   );
 }

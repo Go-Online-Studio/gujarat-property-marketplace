@@ -15,7 +15,7 @@
       { "slug": "gotri", "name": "Gotri", "aliases": ["gotri road"], "description": "Rapidly developed western corridor offering modern mid-rise apartments, healthcare, schools, and retail plazas.", "character": "West · Apartments & Retail", "nearbySlugs": ["alkapuri", "subhanpura", "sevasi", "bhayli"] },
       { "slug": "bhayli", "name": "Bhayli", "description": "Low-density residential belt in west Vadodara featuring gated villa clusters, duplexes, and contemporary apartment schemes.", "character": "West · Villas & New Launches", "nearbySlugs": ["vasna-bhayli", "sevasi", "gotri", "atladara"] },
       { "slug": "vasna-bhayli", "name": "Vasna-Bhayli", "aliases": ["vasna bhayli road", "vbr"], "description": "Prominent 24m/30m road corridor popular for larger 3–4 BHK apartments, penthouses, and showroom frontages.", "character": "West · Premium Growth Corridor", "nearbySlugs": ["bhayli", "vasna-road", "gotri", "sevasi"] },
-      { "slug": "sevasi", "name": "Sevasi", "description": "Expanding western suburb suited for independent bungalows, weekend plots, and newly launched residential projects.", "character": "West · Villas & Plots", "nearbySlugs": ["gotri", "bhayli", "vasna-bhayli", "new-alkapuri"] },
+      { "slug": "sevasi", "name": "Sevasi", "description": "Expanding western suburb suited for independent bungalows, weekend plots, and newly launched homes.", "character": "West · Villas & Plots", "nearbySlugs": ["gotri", "bhayli", "vasna-bhayli", "new-alkapuri"] },
       { "slug": "new-alkapuri", "name": "New Alkapuri", "description": "Planned residential extension bordering Gotri and Sevasi with newer apartment towers and wide internal roads.", "character": "West · New Residential", "nearbySlugs": ["gotri", "sevasi", "vasna-bhayli"] },
       { "slug": "vasna-road", "name": "Vasna Road", "description": "Well-connected residential spine linking Akota and Vasna-Bhayli with mixed apartments and neighbourhood shops.", "character": "West · Mixed Residential", "nearbySlugs": ["akota", "vasna-bhayli", "gotri", "atladara"] },
       { "slug": "subhanpura", "name": "Subhanpura", "description": "Quiet established residential area with mid-rise flats, duplex societies, and proximity to central Vadodara.", "character": "North-West · Established", "nearbySlugs": ["alkapuri", "gotri", "chhani", "sama"] },
@@ -87,7 +87,7 @@
     "name": "Gandhinagar",
     "district": "Gandhinagar",
     "state": "Gujarat",
-    "description": "Planned state capital with leafy sectors, GIFT City commercial developments, and Kudasan/Sargasan residential projects.",
+    "description": "Planned state capital with leafy sectors, GIFT City commercial developments, and Kudasan/Sargasan residential homes.",
     "highlights": ["GIFT City financial district", "Planned residential sectors", "Sargasan & Kudasan growth areas"],
     "heroImage": "/images/commercial-office.jpg",
     "localities": [
